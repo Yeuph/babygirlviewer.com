@@ -67,6 +67,11 @@
     <li>If Babygirl hangs, crashes or closes on an error, a small diagnostic file in the <code>logs</code> folder. It can
       hold bits of what Babygirl had in memory, which can include your password or chat, so it stays on your PC and never
       goes in the logs zip.</li>
+    <li><strong>Crash reports, only if you allow them.</strong> Babygirl asks once whether it may make crash reports;
+      you can change your answer any time in Preferences &gt; Privacy. If you allow them, the next launch after a crash
+      writes a report into the <code>crash_bundles</code> folder: the crash dump with its text and folder names blanked
+      out, diagnostic log lines and the build id. Chat, IMs and passwords are never included. Reports are not sent
+      anywhere yet; this page will say so before that changes.</li>
   </ul>
   <p>Outside that folder: sounds are cached in <code>%APPDATA%\babygirlH\sounds</code>, and if you set up Ellie (the optional
   helper, below), your sign-in for her stays in <code>%LOCALAPPDATA%\Babygirl</code>.</p>
