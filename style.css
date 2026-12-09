@@ -258,6 +258,17 @@ kbd {
 }
 .button:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
 
+/* The home page's one big download button, right under the hero. */
+.get-now { text-align: center; margin: 2.25rem 0 0.5rem; }
+.get-now p { margin: 0.25rem 0 0; }
+.button.big {
+  font-size: 1.9rem;
+  padding: 0.85rem 2.2rem 0.95rem;
+  box-shadow: 6px 6px 0 var(--ink);
+  margin: 0 0 0.5rem;
+}
+.button.big:hover { box-shadow: 3px 3px 0 var(--ink); }
+
 .facts {
   display: grid;
   grid-template-columns: max-content 1fr;
@@ -355,6 +366,7 @@ footer.site a { color: var(--ink); }
 }
 
 @media (max-width: 30rem) {
+  .button.big { font-size: 1.5rem; padding: 0.75rem 1.5rem 0.85rem; }
   .facts { grid-template-columns: 1fr; gap: 0; }
   .facts dd { margin-bottom: 0.5rem; }
 }
