@@ -31,16 +31,16 @@
   <p>Babygirl talks to Second Life with the same protocol any Second Life viewer uses: the login call, the UDP message system and its public message template, the capabilities (HTTPS) system, and the event queue. It was written from the public protocol documentation.</p>
   <p>This page lists the places where Babygirl does something different from what that documentation describes, or does less. It is updated with every release that changes any of them (see the changelog, <a href="changelog.html">babygirlviewer.com/changelog.html</a>).</p>
   <p>Nothing on this list hides who or what Babygirl is, and nothing on it is meant to get around a limit that Second Life sets.</p>
-  <p>Every item says where it lives in Babygirl's own source code, as <code>file:line</code> at commit <code>0c9d00837</code> (the current build, after alpha 5).</p>
+  <p>Every item says where it lives in Babygirl's own source code, as <code>file:line</code> at commit <code>0d33907a</code> (alpha 6, the current release).</p>
   <h2><span>1. How Babygirl identifies itself</span></h2>
   <ul>
-    <li>Babygirl logs in with the channel name <code>babygirlH</code>, and its version field is that channel name followed by the release number (for example <code>babygirlH 0.5.0.7525</code>). Each release has its own number. Where in our code: <code>app/Babygirl.hs:4037-4039</code>, <code>src/Viewer/Login.hs:263-264</code>.</li>
+    <li>Babygirl logs in with the channel name <code>babygirlH</code>, and its version field is that channel name followed by the release number (for example <code>babygirlH 0.6.0.7555</code>). Each release has its own number. Where in our code: <code>app/Babygirl.hs:4038-4040</code>, <code>src/Viewer/Login.hs:263-264</code>.</li>
     <li>The network card address (<code>mac</code>) and the disk identifier (<code>id0</code>) are sent as the login call expects them: hashed, as 32 lowercase hex characters, never the raw value and never zeros. Babygirl does not disguise or replace them. Where in our code: <code>src/Viewer/LoginMachine.hs:3-9</code>, <code>src/Viewer/Login.hs:269-270</code>.</li>
     <li>If one of them cannot be read on a computer, Babygirl hashes the next most stable fact it can read about that computer instead (the system volume serial, then the network address, then the computer name). It never sends an empty or made-up value. Where in our code: <code>src/Viewer/LoginMachine.hs:183-212</code>, and <code>:142-159</code> if the whole check fails.</li>
     <li>When a script asks for the viewer's RLV version (see section 9), the answer names Babygirl: <code>RestrainedLove viewer v3.4.1 (babygirlH)</code>. Where in our code: <code>src/Viewer/RLVState.hs:196-197</code>.</li>
   </ul>
   <h2><span>2. Viewer statistics</span></h2>
-  <p>Babygirl does not send the viewer statistics message, and it does not ask for or post to a statistics or metrics capability. Where in our code: the capability list Babygirl asks for at login is <code>app/Babygirl.hs:4051-4096</code> and has no statistics capability in it; no <code>ViewerStats</code> message exists anywhere in Babygirl's source.</p>
+  <p>Babygirl does not send the viewer statistics message, and it does not ask for or post to a statistics or metrics capability. Where in our code: the capability list Babygirl asks for at login is <code>app/Babygirl.hs:4052-4097</code> and has no statistics capability in it; no <code>ViewerStats</code> message exists anywhere in Babygirl's source.</p>
   <h2><span>3. No object cache</span></h2>
   <p>Babygirl does not keep a cache of region objects between visits.</p>
   <ul>
@@ -65,7 +65,7 @@
   <h2><span>5. Agent updates</span></h2>
   <ul>
     <li>Babygirl sends its agent update 10 times per second, at a steady rate, whether or not anything changed. Where in our code: <code>src/Viewer/UdpCircuit.hs:692-758</code> (the 0.1 second wait is <code>:757</code>).</li>
-    <li>The draw distance it reports is the user's own draw distance setting, kept between 16 and 512 metres. Where in our code: <code>src/Viewer/RadiusProbe.hs:160-170</code>, <code>:329-330</code>, <code>:553-554</code>; set at start-up at <code>app/Babygirl.hs:7920-7923</code> and every frame at <code>app/Babygirl.hs:12448-12451</code>.</li>
+    <li>The draw distance it reports is the user's own draw distance setting, kept between 16 and 512 metres. Where in our code: <code>src/Viewer/RadiusProbe.hs:160-170</code>, <code>:329-330</code>, <code>:553-554</code>; set at start-up at <code>app/Babygirl.hs:7921-7924</code> and every frame at <code>app/Babygirl.hs:12449-12452</code>.</li>
   </ul>
   <h2><span>6. Textures, meshes and other assets</span></h2>
   <p>All assets are fetched over HTTPS through the capabilities the region gives. Babygirl never asks for textures or other assets over the older UDP transfer messages (no such request exists in Babygirl's source).</p>
@@ -97,20 +97,20 @@
   <h2><span>10. Things Babygirl does not do yet</span></h2>
   <ul>
     <li><strong>Mute list.</strong> Babygirl's mute list is kept on your computer, in a file. It is not read from or written to your Second Life account. Where in our code: <code>src/Viewer/GUI/PanelState.hs:2779-2796</code>; Babygirl has no sender for the account mute list messages.</li>
-    <li><strong>Appearance.</strong> Babygirl relies on the server to bake avatar textures. It never bakes or uploads them itself. Where in our code: no baked-texture upload exists in Babygirl's source or in its capability list (<code>app/Babygirl.hs:4051-4096</code>).</li>
+    <li><strong>Appearance.</strong> Babygirl relies on the server to bake avatar textures. It never bakes or uploads them itself. Where in our code: no baked-texture upload exists in Babygirl's source or in its capability list (<code>app/Babygirl.hs:4052-4097</code>).</li>
     <li><strong>Voice.</strong> Voice chat is not connected in current builds: the voice connection functions do nothing yet. Where in our code: <code>src/Viewer/VoiceFFI.hs:2-6</code> and <code>:113-115</code>.</li>
     <li><strong>Uploads.</strong> The only asset Babygirl can upload is a mesh model, through the standard upload capability. Where in our code: <code>src/Viewer/Mesh/Upload.hs:230-234</code>, started from <code>src/Viewer/Frame/UIEventTail.hs:173-183</code> (the only use of that capability).</li>
   </ul>
   <h2><span>11. Extra requests Babygirl makes</span></h2>
   <p><strong>Interest list refreshes.</strong> Babygirl asks the region to refresh what it is sending (the interest list capability, a POST in its default mode) at fixed points:</p>
   <ul>
-    <li>once while logging in, and once more about 4 seconds later if the account has an outfit folder, so worn attachments arrive; Where in our code: <code>app/Babygirl.hs:4934-4968</code> and <code>:4518-4546</code>.</li>
-    <li>once on arriving from a teleport, and again 10 and 12.5 seconds after the teleport; Where in our code: <code>src/Viewer/TeleportHandler.hs:682-700</code>, <code>app/Babygirl.hs:15350-15404</code>.</li>
+    <li>once while logging in, and once more about 4 seconds later if the account has an outfit folder, so worn attachments arrive; Where in our code: <code>app/Babygirl.hs:4935-4969</code> and <code>:4519-4547</code>.</li>
+    <li>once on arriving from a teleport, and again 10 and 12.5 seconds after the teleport; Where in our code: <code>src/Viewer/TeleportHandler.hs:682-700</code>, <code>app/Babygirl.hs:15351-15405</code>.</li>
     <li>once more after a teleport if the region has still sent no objects when the loading screen ends. Where in our code: <code>src/Viewer/TeleportHandler.hs:723-740</code>.</li>
   </ul>
-  <p><strong>Login settle check.</strong> Once per session, while the world first loads, Babygirl waits for the scene to go quiet. If at that point fewer than 26 avatar (rigged mesh) draws are on screen, it sends the "complete agent movement" message again and refreshes the interest list once more, then waits for the scene to go quiet again. This repeats at most 20 times, and never after the first 900 frames. Where in our code: <code>app/Babygirl.hs:25520-25566</code>; the count of 20 is per session (<code>:4516</code>), and the check runs only until the first settle (<code>:8210</code>).</p>
+  <p><strong>Login settle check.</strong> Once per session, while the world first loads, Babygirl waits for the scene to go quiet. If at that point fewer than 26 avatar (rigged mesh) draws are on screen, it sends the "complete agent movement" message again and refreshes the interest list once more, then waits for the scene to go quiet again. This repeats at most 20 times, and never after the first 900 frames. Where in our code: <code>app/Babygirl.hs:25521-25567</code>; the count of 20 is per session (<code>:4517</code>), and the check runs only until the first settle (<code>:8211</code>).</p>
   <p><strong>Teleport retries.</strong> A refused teleport is not retried. The one exception is "region full, try again", which is tried again at most 3 times in total, 1 second apart. Where in our code: <code>src/Viewer/TeleportFailurePolicy.hs:44-64</code>, <code>src/Viewer/TeleportHandler.hs:115-116</code> and <code>:201-205</code>.</p>
-  <p><strong>Material capabilities it does not call.</strong> At login Babygirl asks for three material-editing capabilities. With them granted, the region sends material overrides for the objects around you. Babygirl never calls those three addresses. Where in our code: <code>app/Babygirl.hs:4060-4064</code>.</p>
+  <p><strong>Material capabilities it does not call.</strong> At login Babygirl asks for three material-editing capabilities. With them granted, the region sends material overrides for the objects around you. Babygirl never calls those three addresses. Where in our code: <code>app/Babygirl.hs:4061-4065</code>.</p>
   <h2><span>Changes since the previous version of this page (13 November 2026)</span></h2>
   <ul>
     <li>The draw distance Babygirl reports now follows the user's setting (16 to 512 metres); it was fixed at 128.</li>

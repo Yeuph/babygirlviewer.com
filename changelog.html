@@ -30,9 +30,14 @@
   <h1>Babygirl changelog</h1>
   <p>What changed in each public release of Babygirl, newest first, in plain words. Changes to what Babygirl sends to Second Life are marked <strong>(protocol)</strong>; changes to what it stores or sends anywhere else are marked <strong>(privacy)</strong>. The places where Babygirl's use of the Second Life protocol differs from Linden Lab's published protocol are listed at <a href="protocol.html">babygirlviewer.com/protocol.html</a>.</p>
   <p>Alphas 1 to 4 had no version number of their own; they are named by their build id. From alpha 5 on, the version shown here is the one Babygirl shows on its login screen and in About, and sends when it logs in.</p>
-  <h2><span>Alpha 6 (not released yet)</span></h2>
-  <p>What is on our main branch since alpha 5, as of build 0c9d00837. This entry gets its version and date when alpha 6 is released.</p>
+  <h2><span>Alpha 6: 0.6.0.7555 (build 0d33907a), 10 December 2026</span></h2>
   <ul>
+    <li>The first time you log in, Babygirl asks two questions before anything is turned on: whether to check babygirlviewer.com for updates, and whether to turn on RLV. No answer is picked for you, and each stays off until you say yes. <strong>(privacy)</strong></li>
+    <li>Ellie: Babygirl sends no Second Life usernames and no avatar IDs to the AI provider, yours or anyone else's. People near you go as "you", "avatar 1", "avatar 2" and so on, with their positions; their names show only on your screen. <strong>(privacy)</strong></li>
+    <li>Installer: "Start Babygirl now" is no longer ticked for you at the end of setup.</li>
+    <li>Uninstall also removes the update check's folder and the temporary folders of the mesh and texture workers. <strong>(privacy)</strong></li>
+    <li>The About window links to babygirlviewer.com (its old link was dead), and Babygirl says Alpha 6.</li>
+    <li>Credits: THIRD-PARTY-NOTICES.md now also credits Linden Lab's avatar_skeleton.xml (LGPL 2.1), beside avatar_lad.xml.</li>
     <li>Movement keys: the arrow keys walk and turn, Home flies, C goes down, and holding Page Up takes off.</li>
     <li>After a hard landing, the down key crouches on the ground again.</li>
     <li>The world window opens where you left it last time.</li>
