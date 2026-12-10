@@ -54,18 +54,20 @@
     <li>Our script <code>tools/extract_visual_params.py</code>, run on this <code>avatar_lad.xml</code>, makes a
       table identical to the one in Babygirl (<code>src/Viewer/VisualParamData.hs</code>). Only the line endings
       differ, because the script ran on Windows.</li>
-    <li>Every joint name, parent and position, every collision volume scale and rotation, and the body height
-      values in Babygirl's <code>src/Viewer/Skeleton.hs</code> equal the values in these two files. So do the
-      name, joint, position (to within a millimetre) and rotation of every attachment point Babygirl lists, apart from the one joint noted below.
-      Babygirl leaves out the eight HUD attachment points.</li>
-    <li>There are three differences in layout. None of them is a difference in the data:
-      <ul>
-        <li>Babygirl keeps the pelvis at the origin of its skeleton table and stores its height (1.067 m)
-          separately.</li>
-        <li>Babygirl lists the left-leg collision volumes before the right-leg ones.</li>
-        <li>Babygirl attaches the "Avatar Center" attachment point to the pelvis joint. Linden's file names the
-          root joint there, and Babygirl has no separate root joint.</li>
-      </ul>
+    <li>Babygirl's <code>src/Viewer/Skeleton.hs</code> was typed in by hand, not generated, so we compared it
+      value by value. All 158 joint names, parents and positions, all 26 collision volume scales and rotations,
+      and all 11 body height values equal the values in these two files. So do the name and position (to within a
+      millimetre) of all 47 attachment points Babygirl lists, and the rotation of the 3 that have one.</li>
+    <li>There are four differences in how Babygirl stores this data:
+      <ol>
+        <li>Babygirl keeps the pelvis at the origin of its skeleton table and stores the pelvis height
+          (1.067 m) as a separate value.</li>
+        <li>Babygirl numbers the left-leg and right-leg collision volumes in the opposite order to Linden's
+          file.</li>
+        <li>Babygirl hangs the "Avatar Center" attachment point on the pelvis joint. Linden's file hangs it on
+          the root joint, and Babygirl has no separate root joint.</li>
+        <li>Babygirl leaves out the eight HUD attachment points (numbers 31 to 38).</li>
+      </ol>
     </li>
   </ul>
 </main>

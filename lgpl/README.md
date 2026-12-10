@@ -20,15 +20,17 @@ Checked on 2026-12-09 against Babygirl source commit `0c9d00837`:
 
 - Our script `tools/extract_visual_params.py`, run on this `avatar_lad.xml`, makes a table identical to the one
   in Babygirl. Only the line endings differ, because the script ran on Windows.
-- Every joint name, parent and position, every collision volume scale and rotation, and the body height
-  values in Babygirl's `src/Viewer/Skeleton.hs` equal the values in these two files. So do the name, joint,
-  position (to within a millimetre) and rotation of every attachment point Babygirl lists, apart from the one joint noted below. Babygirl leaves out
-  the eight HUD attachment points.
-- There are three differences in layout. None of them is a difference in the data:
-  - Babygirl keeps the pelvis at the origin of its skeleton table and stores its height (1.067 m) separately.
-  - Babygirl lists the left-leg collision volumes before the right-leg ones.
-  - Babygirl attaches the "Avatar Center" attachment point to the pelvis joint. Linden's file names the root
-    joint there, and Babygirl has no separate root joint.
+- Babygirl's `src/Viewer/Skeleton.hs` was typed in by hand, not generated, so we compared it value by value.
+  All 158 joint names, parents and positions, all 26 collision volume scales and rotations, and all 11 body
+  height values equal the values in these two files. So do the name and position (to within a millimetre) of
+  all 47 attachment points Babygirl lists, and the rotation of the 3 that have one.
+- There are four differences in how Babygirl stores this data:
+  1. Babygirl keeps the pelvis at the origin of its skeleton table and stores the pelvis height (1.067 m) as a
+     separate value.
+  2. Babygirl numbers the left-leg and right-leg collision volumes in the opposite order to Linden's file.
+  3. Babygirl hangs the "Avatar Center" attachment point on the pelvis joint. Linden's file hangs it on the
+     root joint, and Babygirl has no separate root joint.
+  4. Babygirl leaves out the eight HUD attachment points (numbers 31 to 38).
 
 ## Licence
 
