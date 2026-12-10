@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Babygirl, Cottage girl and Goth girl squeeze together for a selfie under autumn trees.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5fa8'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%232b1733'%3Eb%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=0.9.13">
+<link rel="stylesheet" href="style.css?v=0.9.14">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -74,8 +74,9 @@
       its folder (<code>login_profiles\creds.txt</code>) every time you log in. The password is sealed with Windows'
       own data protection (DPAPI) for your Windows user, so other Windows accounts on this PC can't open it. Programs
       you run under your own Windows account could ask Windows to open it, so don't share or upload that folder.</li>
-    <li><strong>Babygirl checks for updates every time you start it.</strong> It asks
-      <code>babygirlviewer.com</code> for a small update file (a plain request with no ID, version or cookie; our web
+    <li><strong>Babygirl asks before it checks for updates.</strong> The first time you start it, Babygirl asks whether
+      it may check for updates (Yes or No). Until you answer, and if you say No, it doesn't check. If you say Yes, every
+      time you start Babygirl it asks <code>babygirlviewer.com</code> for a small update file (a plain request with no ID, version or cookie; our web
       hosts see your IP address). If that file names a newer Babygirl, Babygirl downloads its installer into
       <code>%LOCALAPPDATA%\Babygirl\updates</code>. This alpha never runs a downloaded installer: it shows a line with a
       link to this page, and you install the update yourself. To stop the downloads, untick "Install beta updates
@@ -84,17 +85,17 @@
       built. In its last 14 days, and for 14 days of grace after that, it shows a short line at login. After the grace
       period it refuses to start and points you to this page. The update file on our site can also retire a build
       early: Babygirl then shows only an update window at the login screen.</li>
-    <li><strong>RLV is on.</strong> Babygirl supports RLV (RestrainedLove): scripted objects you wear or sit on can
-      restrict and control your viewer, for example stop you teleporting, keep you seated, or take clothes off your
-      avatar. It is on every time Babygirl starts; you can switch it off for that session in the RLV panel. A script
+    <li><strong>RLV is off until you say Yes.</strong> Babygirl supports RLV (RestrainedLove): scripted objects you wear
+      or sit on can restrict and control your viewer, for example stop you teleporting, keep you seated, or take clothes
+      off your avatar. The first time you start Babygirl, it asks whether to turn RLV on (Yes or No); until you answer,
+      it stays off. When RLV is on, a script
       that asks which viewer you use gets the answer "RestrainedLove viewer v3.4.1 (babygirlH)".</li>
     <li><strong>Chat and IM logs are on.</strong> Babygirl keeps your local chat and IMs in its folder. To turn the daily
       logs off, see the <a href="privacy.html">privacy page</a>.</li>
     <li><strong>Ellie (optional, not fully working yet)</strong> is a helper inside Babygirl that talks through <em>your own</em> Claude
       (Anthropic), Codex (OpenAI) or Gemini (Google) account. If you set her up and ask her something, what you type to
-      her and the in-world details she looks up to answer you go to that company. Those details can include the names,
-      avatar IDs and positions of people near you, and your own name. The <a href="privacy.html">privacy page</a> lists
-      them all.</li>
+      her and the in-world details she looks up to answer you go to that company. Babygirl sends her no Second Life
+      names, yours or anyone else's. The <a href="privacy.html">privacy page</a> lists what she can look up.</li>
     <li><strong>DJ broadcasting (optional)</strong> sends your audio to a stream server you choose. In this alpha, the
       stream password you type is sent to that server unencrypted. Don't use your Second Life password for the
       stream.</li>
@@ -122,7 +123,8 @@
       characters. 9 of the 47 have suggestive humour (shirtless men, short skirts, a car rocking at a drive-in, a
       strip-poker scene). None show nudity. They are part of the normal rotation; to leave them out, set the Windows
       environment variable <code>BABYGIRL_TP_CHEEKY=0</code>.</li>
-    <li><strong>RLV</strong> (above) lets objects made by other people control parts of your viewer and your avatar.</li>
+    <li><strong>RLV</strong> (above), if you turn it on, lets objects made by other people control parts of your viewer
+      and your avatar.</li>
     <li><strong>Ellie's answers</strong> are written by the AI service you connect her to, not by us.</li>
   </ul>
 
@@ -223,8 +225,8 @@
   <code>setup_ellie_oauth.bat</code> (Codex) or <code>setup_ellie_gemini.bat</code> once.</p>
 
   <h2><span>Updates</span></h2>
-  <p>A newer alpha installs over this one: run its Setup. Your logins, chat and settings stay. Babygirl also checks for
-  a newer version every time it starts (see "Before you install" above).</p>
+  <p>A newer alpha installs over this one: run its Setup. Your logins, chat and settings stay. If you allowed it,
+  Babygirl also checks for a newer version every time it starts (see "Before you install" above).</p>
 
   <h2><span>Uninstall</span></h2>
   <p>Start menu &gt; Babygirl &gt; <strong>Uninstall Babygirl</strong> (or Windows Settings &gt; Apps). By default it

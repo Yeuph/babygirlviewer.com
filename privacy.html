@@ -7,7 +7,7 @@
 <meta name="description" content="What the Babygirl Second Life viewer does with your data: what goes to Second Life, what stays on your PC, and what we don't collect.">
 <meta name="theme-color" content="#fff6ee">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5fa8'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%232b1733'%3Eb%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=0.9.13">
+<link rel="stylesheet" href="style.css?v=0.9.14">
 </head>
 <body class="p-cottage">
 <a class="skip" href="#main">Skip to content</a>
@@ -36,8 +36,8 @@
   </div>
 
   <p class="lead">Babygirl runs on your PC. Right now we collect nothing from it: no account with us, no analytics, no
-  tracking, and no automatic crash upload. The one automatic connection Babygirl makes to us is a check for updates
-  each time it starts (below).</p>
+  tracking, and no automatic crash upload. The one automatic connection Babygirl can make to us is a check for
+  updates each time it starts, and only if you said Yes to it (below).</p>
   <p>We have set up a server to receive crash reports, but Babygirl doesn't send anything to it yet. Before it ever does,
   Babygirl will ask you, and this page will say exactly what a report contains, how long we keep it, and who reads it.</p>
 
@@ -94,7 +94,9 @@
   own web browser.)</p>
   <h3>Automatic</h3>
   <ul>
-    <li><strong>Update check, every time you start Babygirl:</strong> one plain request for
+    <li><strong>Update check, only if you allow it.</strong> The first time you start Babygirl, it asks whether it may
+      check for updates; until you answer, and if you say No, it makes no check. If you say Yes, every time you start
+      Babygirl it makes one plain request for
       <code>https://babygirlviewer.com/beta/manifest.json</code>. It sends no ID, no version and no cookie; our web
       hosts (GitHub and Cloudflare) see your IP address, as for any visit to this site. If that file names a newer
       Babygirl, Babygirl downloads the installer from the address the file gives, into
@@ -113,8 +115,8 @@
       Then what you type to her, your conversation with her, and the in-world details she looks up to answer you are
       sent to the company you chose: your own Claude account (Anthropic; the default), Codex (OpenAI) or Gemini
       (Google), through that company's own command-line tool, or OpenAI directly if you give her your own OpenAI API
-      key. Its terms apply. The details she can look up are: the names, avatar IDs and positions of up to 100 people
-      near you, including your own name; your inventory (search results, what you're wearing, recent items); your
+      key. Its terms apply. Babygirl sends her no Second Life names, yours or anyone else's. The details she can look
+      up are: how many people are near you and where they are, without their names; your inventory (search results, what you're wearing, recent items); your
       saved outfits and landmarks; how many people are in the regions of your saved landmarks; and the parcel music
       playing.</li>
   </ul>
