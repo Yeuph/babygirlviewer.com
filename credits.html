@@ -82,13 +82,14 @@
   <p><code>babygirl.exe</code> contains avatar data from two data files of the Second Life viewer, copyright Linden
   Research, Inc., and licensed under the GNU Lesser General Public License, version 2.1:</p>
   <ul>
-    <li><strong><code>avatar_lad.xml</code></strong>: the table of avatar visual parameters,
-      <code>src/Viewer/VisualParamData.hs</code>. Our script <code>tools/extract_visual_params.py</code> generates that
-      table from <code>avatar_lad.xml</code>.</li>
-    <li><strong><code>avatar_skeleton.xml</code></strong>: the avatar skeleton tables (joints, their positions and
-      parents).</li>
+    <li><strong><code>avatar_lad.xml</code></strong>: the avatar visual parameter table in
+      <code>src/Viewer/VisualParamData.hs</code>, which our script <code>tools/extract_visual_params.py</code> generates
+      from that file, and the attachment point names, joints, positions and rotations in
+      <code>src/Viewer/Skeleton.hs</code>.</li>
+    <li><strong><code>avatar_skeleton.xml</code></strong>: the joint names, parents and positions, and the collision
+      volume scales and rotations, in <code>src/Viewer/Skeleton.hs</code>.</li>
   </ul>
-  <p><code>avatar_lad.xml: Copyright Linden Research, Inc.</code><br>
+  <p><code>avatar_lad.xml, avatar_skeleton.xml: Copyright Linden Research, Inc.</code><br>
   <code>Licensed under the GNU Lesser General Public License, version 2.1.</code></p>
   <p>The full text of the GNU Lesser General Public License version 2.1 is in <code>licenses/LGPL-2.1.txt</code>.
   Our tables made from these files, and the licence text: <a href="lgpl/">LGPL material in Babygirl</a>.</p>
