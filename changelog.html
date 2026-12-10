@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Babygirl changelog</title>
+<meta name="description" content="What changed in each public release of the Babygirl Second Life viewer.">
+<meta name="theme-color" content="#fff6ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5fa8'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%232b1733'%3Eb%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=0.9.12">
+</head>
+<body class="p-baby">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="mark" href="./">Babygirl <span class="tag">alpha</span></a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="./">Home</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="support.html">Support</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <h1>Babygirl changelog</h1>
+  <p>What changed in each public release of Babygirl, newest first, in plain words. Changes to what Babygirl sends to Second Life are marked <strong>(protocol)</strong>; changes to what it stores or sends anywhere else are marked <strong>(privacy)</strong>. The places where Babygirl's use of the Second Life protocol differs from Linden Lab's published protocol are listed at <a href="protocol.html">babygirlviewer.com/protocol.html</a>.</p>
+  <p>Alphas 1 to 4 had no version number of their own; they are named by their build id. From alpha 5 on, the version shown here is the one Babygirl shows on its login screen and in About, and sends when it logs in.</p>
+  <h2><span>Alpha 6 (not released yet)</span></h2>
+  <p>What is on our main branch since alpha 5, as of build 0c9d00837. This entry gets its version and date when alpha 6 is released.</p>
+  <ul>
+    <li>Movement keys: the arrow keys walk and turn, Home flies, C goes down, and holding Page Up takes off.</li>
+    <li>After a hard landing, the down key crouches on the ground again.</li>
+    <li>The world window opens where you left it last time.</li>
+    <li>A floating Panels window keeps the place you gave it.</li>
+    <li>Ellie opens in the middle of the window the first time, and its sign-in offer names the provider plainly.</li>
+    <li>Alerts from the region show as a pop-up note. <strong>(protocol)</strong> Babygirl now reads the region's agent alert message.</li>
+    <li>Lighting: new lighting for rooms and clubs lit by lamps. On by default.</li>
+    <li>Inventory: the Worn and Recent lists no longer rebuild themselves over and over, so inventory is faster.</li>
+  </ul>
+  <h2><span>Alpha 5: 0.5.0.7525 (build 54172e68), 9 December 2026</span></h2>
+  <ul>
+    <li>Signed: the installer, its uninstaller and the programs inside it are digitally signed and timestamped. Windows SmartScreen may still warn for a while because the certificate is new.</li>
+    <li>Uninstall removes everything by default. "Keep my settings and chat history" is a choice you can tick.</li>
+    <li>About says who makes Babygirl and that it is not provided or supported by Linden Lab. The version shows on the login screen and in About.</li>
+    <li><strong>(protocol)</strong> Babygirl no longer asks the region for its viewer statistics services, and it sends no viewer statistics.</li>
+    <li><strong>(privacy)</strong> Two Privacy checkboxes that did nothing are gone.</li>
+    <li>Build: a Create Cube button. The object menu has Take, Take Copy, Delete and Attach. On your own worn attachments the avatar menu has Detach and Drop.</li>
+    <li>Windows no longer dock over the world view, and have minimize and maximize/restore buttons. The bottom toolbar is only as wide as its buttons. Panels have a light frosted background by default.</li>
+    <li>Ellie has a more compact panel. Its sign-in status no longer says "ready" when a sign-in was refused, and errors show in red. Starting Claude from an npm install works again.</li>
+    <li>Inventory: search and filter keep your text as you type, search finds every folder, and browsing is faster.</li>
+    <li>Each chat, IM and send box keeps its own text.</li>
+    <li>Scripts can offer you a web page (llLoadURL) or ask you to type text (llTextBox). Dialog replies longer than 254 bytes are cut cleanly.</li>
+    <li>Only placeholder plywood is hidden while a texture loads; objects that really use plywood show it.</li>
+    <li>Alpha builds now stop working 90 days after they are built, with 14 days' grace. Get the newest one from babygirlviewer.com.</li>
+    <li>Stability: safer hand-off of data between Babygirl's network and drawing threads.</li>
+  </ul>
+  <h2><span>Alpha 4 (build e658f1fc), 5 December 2026</span></h2>
+  <ul>
+    <li>Bottom bar: the buttons are centred and stay centred when you resize the window.</li>
+    <li>Chinese, Japanese and Korean text shows real characters in chat, name tags, notices and panels, using fonts already on your Windows PC.</li>
+    <li>Long text in the interface shows in full instead of being cut off every ~127 characters.</li>
+    <li>The disk cache notice says whether caching is paused or only limited. Preferences &gt; Network shows the cache state.</li>
+    <li><strong>(privacy)</strong> Crash reports are opt-in: Babygirl asks once. If you say yes, each crash is saved as a redacted report on your own PC. Nothing is uploaded.</li>
+    <li>RLV: detach, attach and outfit locks apply to every way of wearing and taking things off; new commands @getoutfit, @getgroup, @findfolder, @getpath, @detachme=force and more. Commands that arrive while Babygirl is starting are queued and applied in order.</li>
+    <li>Notification pop-ups open in the centre of the window.</li>
+    <li>Graphics stability: eight fixes for cases that could make the graphics card stop responding.</li>
+  </ul>
+  <h2><span>Alpha 3 (build bccb87ba), 1 December 2026</span></h2>
+  <ul>
+    <li>Landmarks: save a landmark where you stand (/lm, /landmark or LM+), rename landmarks, and remove them to the Trash with Undo.</li>
+    <li>/tp only teleports to an exact region name. A partial name gets "Did you mean ...?" instead.</li>
+    <li><strong>(protocol)</strong> A refused teleport is no longer sent again. Only "region full, try again" is retried.</li>
+    <li>Quitting no longer crashes when an avatar bake was still being saved.</li>
+    <li>Lights on attachments work on deeply linked parts (up to 16 levels).</li>
+    <li>Faster frames in busy scenes with avatars.</li>
+    <li>Crash dumps saved on your own PC now say more about where the crash happened.</li>
+  </ul>
+  <h2><span>Alpha 2 (build 6cab3298), 22 November 2026</span></h2>
+  <ul>
+    <li>A short "Camera controls" guide opens on first launch.</li>
+    <li>First launch offers to bring your things over from another viewer.</li>
+    <li>Advanced Graphics &gt; Shadow quality has an "Off" setting.</li>
+    <li>Sitting: when a seat goes away, your avatar no longer disappears with it. Standing up stops the seat's animations.</li>
+    <li><strong>(protocol)</strong> The message that moves, rotates or resizes an object you edit now carries one length byte, as the protocol says. The message that starts and stops animations was corrected too.</li>
+    <li>Bakes on Mesh bodies that use PBR materials show their skin.</li>
+    <li>Some particle steam effects, such as steam from grates, draw again.</li>
+    <li>The disk cache trims itself back down properly again. The cache can grow to 35 GB, so keep about 40 GB free.</li>
+  </ul>
+  <h2><span>Alpha 1 (build 5f9be376), 13 November 2026</span></h2>
+  <ul>
+    <li>The first alpha for testers: an installer and a zip, for Windows 10 and 11 (64-bit). Not code-signed.</li>
+  </ul>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Babygirl is not provided or supported by Linden Lab, the makers of Second Life.</p>
+    <p><a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a> · <a href="https://discord.gg/xcbc9J3KJG">Babygirl Official Discord server</a></p>
+  </div>
+</footer>
+</body>
+</html>

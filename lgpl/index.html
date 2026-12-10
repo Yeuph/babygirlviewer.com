@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Babygirl: Second Life data files (LGPL 2.1)</title>
+<meta name="description" content="The two Second Life viewer data files whose data Babygirl contains, published under the LGPL 2.1.">
+<meta name="theme-color" content="#fff6ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5fa8'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%232b1733'%3Eb%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css?v=0.9.12">
+</head>
+<body class="p-baby">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="mark" href="../">Babygirl <span class="tag">alpha</span></a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="../">Home</a></li>
+        <li><a href="../download.html">Download</a></li>
+        <li><a href="../faq.html">FAQ</a></li>
+        <li><a href="../privacy.html">Privacy</a></li>
+        <li><a href="../support.html">Support</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <h1>Second Life data files (LGPL 2.1)</h1>
+  <p class="lead">Babygirl contains data taken from two data files of the Second Life viewer. Linden Lab publishes
+  those files under the GNU Lesser General Public License, version 2.1. Here are both files, exactly as Linden Lab
+  publishes them.</p>
+
+  <h2><span>The files</span></h2>
+  <ul>
+    <li><a href="avatar_lad.xml"><code>avatar_lad.xml</code></a>: the avatar shape and appearance parameters, and the
+      attachment points (names, joints, positions, rotations).<br>
+      sha256 <code>ace7a7aebac5bee593d2ec2f5a487404cf53859e54537d00e53173c8fa1ee2cd</code></li>
+    <li><a href="avatar_skeleton.xml"><code>avatar_skeleton.xml</code></a>: the avatar's joints (names, parents,
+      positions) and collision volumes (scales, rotations).<br>
+      sha256 <code>adf352f0f4a65f19cbfd4665fc71c0450bc0a23a489ac6eb52987e343f221e19</code></li>
+    <li><a href="LGPL-2.1.txt"><code>LGPL-2.1.txt</code></a>: the full text of the licence.</li>
+  </ul>
+
+  <h2><span>Where these copies come from</span></h2>
+  <p>Linden Lab's public viewer repository, <a href="https://github.com/secondlife/viewer">github.com/secondlife/viewer</a>,
+  branch <code>develop</code> at commit <code>7cf7086aa95a87aa6eee6c4cfcef1bf9979b835d</code>, folder
+  <code>indra/newview/character/</code>. We did not change either file.</p>
+
+  <h2><span>How we checked that they match what is in Babygirl</span></h2>
+  <p>Checked on 2026-12-09 against Babygirl source commit <code>0c9d00837</code>:</p>
+  <ul>
+    <li>Our script <code>tools/extract_visual_params.py</code>, run on this <code>avatar_lad.xml</code>, makes a
+      table identical to the one in Babygirl (<code>src/Viewer/VisualParamData.hs</code>). Only the line endings
+      differ, because the script ran on Windows.</li>
+    <li>Every joint name, parent and position, every collision volume scale and rotation, and the body height
+      values in Babygirl's <code>src/Viewer/Skeleton.hs</code> equal the values in these two files. So do the
+      name, joint, position (to within a millimetre) and rotation of every attachment point Babygirl lists, apart from the one joint noted below.
+      Babygirl leaves out the eight HUD attachment points.</li>
+    <li>There are three differences in layout. None of them is a difference in the data:
+      <ul>
+        <li>Babygirl keeps the pelvis at the origin of its skeleton table and stores its height (1.067 m)
+          separately.</li>
+        <li>Babygirl lists the left-leg collision volumes before the right-leg ones.</li>
+        <li>Babygirl attaches the "Avatar Center" attachment point to the pelvis joint. Linden's file names the
+          root joint there, and Babygirl has no separate root joint.</li>
+      </ul>
+    </li>
+  </ul>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Babygirl is not provided or supported by Linden Lab, the makers of Second Life.</p>
+    <p><a href="../faq.html">FAQ</a> · <a href="../privacy.html">Privacy</a> · <a href="../support.html">Support</a> · <a href="https://discord.gg/xcbc9J3KJG">Babygirl Official Discord server</a></p>
+  </div>
+</footer>
+</body>
+</html>
