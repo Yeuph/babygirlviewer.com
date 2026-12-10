@@ -7,7 +7,7 @@
 <meta name="description" content="What the Babygirl Second Life viewer does with your data: what goes to Second Life, what stays on your PC, and what we don't collect.">
 <meta name="theme-color" content="#fff6ee">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5fa8'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%232b1733'%3Eb%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=0.9.12">
+<link rel="stylesheet" href="style.css?v=0.9.13">
 </head>
 <body class="p-cottage">
 <a class="skip" href="#main">Skip to content</a>
@@ -36,7 +36,8 @@
   </div>
 
   <p class="lead">Babygirl runs on your PC. Right now we collect nothing from it: no account with us, no analytics, no
-  tracking, and no automatic crash upload.</p>
+  tracking, and no automatic crash upload. The one automatic connection Babygirl makes to us is a check for updates
+  each time it starts (below).</p>
   <p>We have set up a server to receive crash reports, but Babygirl doesn't send anything to it yet. Before it ever does,
   Babygirl will ask you, and this page will say exactly what a report contains, how long we keep it, and who reads it.</p>
 
@@ -47,7 +48,9 @@
     <li>where you want to start (your last location, home, or a region);</li>
     <li>Babygirl's name and version, and your Windows version;</li>
     <li>two hashed machine IDs, made from your network adapter's address and your disk's serial number (if those can't
-      be read, your PC's name, hashed the same way). The raw values never leave your PC.</li>
+      be read, your PC's name, hashed the same way). The raw values never leave your PC;</li>
+    <li>if your account uses two-step sign-in: the code you type, and the value Second Life gave Babygirl to trust this
+      PC for 30 days.</li>
   </ul>
   <p>After that, Babygirl talks to Second Life's servers to show you the world, your inventory, chat and IMs. What Linden
   Lab does with this is covered by <a href="https://lindenlab.com/privacy">Linden Lab's own privacy policy</a>.</p>
@@ -56,16 +59,22 @@
   <p>Babygirl keeps almost everything in its own folder (by default <code>%LOCALAPPDATA%\Programs\Babygirl</code>;
   Start menu &gt; Babygirl &gt; "Babygirl folder" opens it):</p>
   <ul>
-    <li><strong>Your login, with the password as plain text.</strong> Babygirl saves your Second Life name and password in
-      <code>login_profiles\creds.txt</code>, and sets that folder so other Windows accounts on this PC can't open it (an
-      administrator still can). In this alpha, every login is saved this way.</li>
+    <li><strong>Your login, with the password sealed for your Windows user.</strong> Babygirl saves your Second Life
+      name and password in <code>login_profiles\creds.txt</code> every time you log in. The password (and, for two-step
+      sign-in, the 30-day trusted value) is sealed with Windows' own data protection (DPAPI) for the current Windows
+      user, so other Windows accounts on this PC can't open it; Babygirl also sets that folder so other accounts can't
+      read it. Programs you run under your own Windows account could ask Windows to open it. A two-step code you type
+      passes through <code>login_profiles\mfa_code.txt</code>, a file only your Windows user can read; Babygirl deletes
+      it when it reads the code, and deletes and ignores a leftover one older than 2 minutes.</li>
     <li><strong>Chat and IM logs, on by default:</strong> a chat log and IM logs for each day, plus the chat and IM
       history shown in Babygirl's chat windows, saved when you log out. To stop the daily logs, close Babygirl, open
       <code>preferences.txt</code> in its folder and change <code>ChatLogEnabled=True</code> to
       <code>ChatLogEnabled=False</code>. That stops only the daily logs. The history saved when you log out stays on.</li>
     <li>Your settings, muted people, outfits and landmarks.</li>
     <li>A cache of what you've seen in-world. It stops at 35 GB.</li>
-    <li>Babygirl's logs, in the <code>logs</code> folder.</li>
+    <li>Babygirl's logs, in the <code>logs</code> folder. Besides your own name and places, they can hold other people's
+      names and avatar IDs (for example someone who sent you a group invitation, or whose profile you opened) and the
+      IDs of objects you met.</li>
     <li>If Babygirl hangs, crashes or closes on an error, a small diagnostic file in the <code>logs</code> folder. It can
       hold bits of what Babygirl had in memory, which can include your password or chat, so it stays on your PC and never
       goes in the logs zip.</li>
@@ -75,19 +84,39 @@
       out, diagnostic log lines and the build id. Chat, IMs and passwords are never included. Reports are not sent
       anywhere yet; this page will say so before that changes.</li>
   </ul>
-  <p>Outside that folder: sounds are cached in <code>%APPDATA%\babygirlH\sounds</code>, and if you set up Ellie (the optional
-  helper, below), your sign-in for her stays in <code>%LOCALAPPDATA%\Babygirl</code>.</p>
+  <p>Outside that folder: sounds are cached in <code>%APPDATA%\babygirlH\sounds</code>. <code>%LOCALAPPDATA%\Babygirl</code>
+  holds the update check's folder (<code>updates</code>: a small state file, and an installer if one was downloaded),
+  your panel layout (<code>imgui_panels.ini</code>), and, if you set up Ellie (the optional helper, below), her sign-ins
+  and working folders (<code>Ellie...Auth</code> and <code>Ellie...Sandbox</code>).</p>
 
-  <h2><span>Other places Babygirl connects to, only when you use them</span></h2>
+  <h2><span>Other places Babygirl connects to</span></h2>
+  <p>Besides Second Life's own servers, Babygirl connects to these. (Links you click, for example in chat, open in your
+  own web browser.)</p>
+  <h3>Automatic</h3>
   <ul>
-    <li><strong>Parcel music</strong> is off when you first start Babygirl. If you turn it on, Babygirl connects to the
-      music stream of the land you're on. That stream is run by whoever set it up, and they can see your IP address.
-      Turning music off again mutes it, but the stream can keep running silently in the background.</li>
+    <li><strong>Update check, every time you start Babygirl:</strong> one plain request for
+      <code>https://babygirlviewer.com/beta/manifest.json</code>. It sends no ID, no version and no cookie; our web
+      hosts (GitHub and Cloudflare) see your IP address, as for any visit to this site. If that file names a newer
+      Babygirl, Babygirl downloads the installer from the address the file gives, into
+      <code>%LOCALAPPDATA%\Babygirl\updates</code>. This alpha never runs a downloaded installer; you install updates
+      yourself. Unticking "Install beta updates automatically" in Preferences stops the downloads, not the check.</li>
+    <li><strong>Parcel music</strong> is on when you first start Babygirl. When you arrive on land that has a music
+      stream, Babygirl connects to it. That stream is run by whoever set it up, and they can see your IP address.
+      Clicking <strong>MUS</strong> on the menu bar mutes it (Babygirl remembers), but the stream can keep running
+      silently in the background.</li>
+  </ul>
+  <h3>Only when you use them</h3>
+  <ul>
     <li><strong>DJ broadcasting:</strong> if you broadcast, your audio goes to the stream server you entered. In this
       alpha, the stream password you type is sent to that server unencrypted.</li>
-    <li><strong>Ellie</strong>, the optional helper: if you sign in to your own Claude (Anthropic), Codex (OpenAI) or
-      Gemini (Google) account for her, what you type to Ellie, your conversation with her, and the in-world details she
-      looks up to answer you are sent to that company through its own tool, under its own terms.</li>
+    <li><strong>Ellie</strong>, the optional helper. She contacts nobody until you set her up and ask her something.
+      Then what you type to her, your conversation with her, and the in-world details she looks up to answer you are
+      sent to the company you chose: your own Claude account (Anthropic; the default), Codex (OpenAI) or Gemini
+      (Google), through that company's own command-line tool, or OpenAI directly if you give her your own OpenAI API
+      key. Its terms apply. The details she can look up are: the names, avatar IDs and positions of up to 100 people
+      near you, including your own name; your inventory (search results, what you're wearing, recent items); your
+      saved outfits and landmarks; how many people are in the regions of your saved landmarks; and the parcel music
+      playing.</li>
   </ul>
 
   <h2><span>Logs you send us</span></h2>
@@ -100,9 +129,11 @@
   <a href="https://discord.gg/xcbc9J3KJG">Babygirl Official Discord server</a>, everyone in that server can see it.</p>
 
   <h2><span>Uninstalling</span></h2>
-  <p>The uninstaller removes Babygirl, its cache and its program logs (not your chat history), then asks before deleting
-  your saved logins, chat history, settings, Ellie's sign-ins and the sound cache. "No" (the default) keeps them all,
-  including the password file.</p>
+  <p>By default the uninstaller deletes everything Babygirl saved: the program, its cache and logs, your saved logins,
+  chat and IM history and settings, Ellie's sign-ins, your panel layout and the sound cache. To keep your settings and
+  chat history, tick "Keep my settings and chat history" when it asks; closing that question without clicking OK also
+  keeps them. If you installed Babygirl into a folder that holds other things too, it never empties that folder and says
+  so. It leaves <code>%LOCALAPPDATA%\Babygirl\updates</code> behind; delete it yourself if you want it gone.</p>
 
   <h2><span>This website</span></h2>
   <p>This site sets no cookies and loads no trackers or outside scripts. GitHub hosts it and Cloudflare delivers it.
@@ -114,8 +145,9 @@
 
 <footer class="site">
   <div class="wrap">
-    <p>Babygirl is not provided or supported by Linden Lab, the makers of Second Life.</p>
-    <p><a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a> · <a href="https://discord.gg/xcbc9J3KJG">Babygirl Official Discord server</a></p>
+    <p>This software is not provided or supported by Linden Lab, the makers of Second Life.</p>
+    <p class="small">Second Life and Linden Lab are trademarks or registered trademarks of Linden Research, Inc.</p>
+    <p><a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a> · <a href="credits.html">Credits</a> · <a href="https://discord.gg/xcbc9J3KJG">Babygirl Official Discord server</a></p>
   </div>
 </footer>
 </body>

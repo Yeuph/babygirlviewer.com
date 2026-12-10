@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Babygirl credits</title>
+<meta name="description" content="The open-source software and data inside Babygirl, with their licences.">
+<meta name="theme-color" content="#fff6ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5fa8'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%232b1733'%3Eb%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=0.9.13">
+</head>
+<body class="p-baby">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="mark" href="./">Babygirl <span class="tag">alpha</span></a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="./">Home</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="support.html">Support</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <h1>Credits</h1>
+  <p class="lead">Babygirl is built with open-source software. Thank you to everyone who makes it.</p>
+  <p>This page lists every third-party component in Babygirl, with its licence. The full licence texts ship with
+  Babygirl: <code>THIRD-PARTY-NOTICES.md</code> and the <code>licenses</code> folder, in Babygirl's folder.</p>
+
+  <h2><span>Files Babygirl ships</span></h2>
+  <p>Babygirl Setup installs these beside our own programs, all unmodified.</p>
+  <ul>
+    <li><strong>mpg123</strong> 1.32.10 (<code>libmpg123-0.dll</code>): LGPL-2.1.
+      <a href="https://mpg123.org/">mpg123.org</a></li>
+    <li><strong>LLVM libc++ and libc++abi</strong> 14.0.6 (<code>libc++.dll</code>): Apache-2.0 WITH LLVM-exception.
+      <a href="https://llvm.org/">llvm.org</a></li>
+    <li><strong>LLVM libunwind</strong> 14.0.6 (<code>libunwind.dll</code>): Apache-2.0 WITH LLVM-exception.
+      <a href="https://llvm.org/">llvm.org</a></li>
+    <li><strong>GCC runtime library (libgcc)</strong> GCC 14.2.0, MSYS2 build (<code>libgcc_s_seh-1.dll</code>):
+      GPL-3.0-or-later WITH GCC-exception-3.1. <a href="https://gcc.gnu.org/">gcc.gnu.org</a></li>
+    <li><strong>mingw-w64 winpthreads</strong> (<code>libwinpthread-1.dll</code>): MIT, with a BSD-style part.
+      <a href="https://www.mingw-w64.org/">mingw-w64.org</a></li>
+    <li><strong>OpenJPEG</strong> 2.5.3 (<code>openjp2.dll</code>): BSD-2-Clause.
+      <a href="https://www.openjpeg.org/">openjpeg.org</a></li>
+    <li><strong>Inter (variable)</strong> 4.001, the font (<code>fonts/Inter.ttf</code>): OFL-1.1.
+      <a href="https://rsms.me/inter/">rsms.me/inter</a></li>
+  </ul>
+
+  <h2><span>Built into our own programs</span></h2>
+  <p>These are compiled or linked into <code>babygirl.exe</code>, <code>dj-broadcast-worker.exe</code> and our engine
+  library <code>sl-engine-dll.dll</code>.</p>
+  <ul>
+    <li><strong>GHC runtime system and Haskell libraries</strong>, GHC 9.12.2: per package: BSD-3-Clause, BSD-2-Clause,
+      MIT, ISC, Zlib. That is 133 packages: 114 BSD-3-Clause, 9 BSD-2-Clause, 8 MIT, 1 ISC and 1 Zlib (zlib-clib, the
+      zlib C library). <code>licenses\HASKELL-PACKAGES.txt</code> lists each one with its version and licence text.
+      <a href="https://www.haskell.org/ghc/">haskell.org/ghc</a></li>
+    <li><strong>zlib</strong> 1.3.2: Zlib. <a href="https://zlib.net/">zlib.net</a></li>
+    <li><strong>libffi</strong> 3.3: MIT. <a href="https://sourceware.org/libffi/">sourceware.org/libffi</a></li>
+    <li><strong>mingw-w64 runtime</strong>: ZPL-2.1, with other parts.
+      <a href="https://www.mingw-w64.org/">mingw-w64.org</a></li>
+    <li><strong>miniaudio</strong> 0.11.25: public domain or MIT-0. <a href="https://miniaud.io/">miniaud.io</a></li>
+    <li><strong>stb_vorbis</strong> 1.22: MIT or public domain.
+      <a href="https://github.com/nothings/stb">github.com/nothings/stb</a></li>
+    <li><strong>Dear ImGui</strong> 1.92.7 WIP (docking): MIT.
+      <a href="https://github.com/ocornut/imgui">github.com/ocornut/imgui</a></li>
+    <li><strong>stb_image, stb_truetype, stb_rect_pack, stb_textedit</strong> 2.30, 1.26, 1.01, 1.14: MIT or public
+      domain. <a href="https://github.com/nothings/stb">github.com/nothings/stb</a></li>
+    <li><strong>FreeType</strong> 2.15.0: FreeType License (FTL). <a href="https://freetype.org/">freetype.org</a></li>
+    <li><strong>RenderDoc in-application API header</strong> (header only): MIT.
+      <a href="https://renderdoc.org/">renderdoc.org</a></li>
+    <li><strong>cgltf (with the jsmn JSON tokenizer inside it)</strong> 1.15: MIT.
+      <a href="https://github.com/jkuhlmann/cgltf">github.com/jkuhlmann/cgltf</a>,
+      <a href="https://github.com/zserge/jsmn">github.com/zserge/jsmn</a></li>
+  </ul>
+
+  <h2><span>Second Life avatar data</span></h2>
+  <p><code>babygirl.exe</code> contains avatar data from two data files of the Second Life viewer, copyright Linden
+  Research, Inc., and licensed under the GNU Lesser General Public License, version 2.1:</p>
+  <ul>
+    <li><strong><code>avatar_lad.xml</code></strong>: the table of avatar visual parameters.</li>
+    <li><strong><code>avatar_skeleton.xml</code></strong>: the avatar skeleton tables (joints, their positions and
+      parents).</li>
+  </ul>
+  <p>Our tables made from them, and the licence text: <a href="lgpl/">LGPL material in Babygirl</a>.</p>
+
+  <h2><span>Source code for the LGPL and GPL components</span></h2>
+  <p>mpg123 and libgcc are free software. Their complete source code for the versions above is available from the
+  projects:</p>
+  <ul>
+    <li>mpg123 1.32.10: <a href="https://www.mpg123.de/download/mpg123-1.32.10.tar.bz2">mpg123-1.32.10.tar.bz2</a>
+      (project page <a href="https://mpg123.org/">mpg123.org</a>)</li>
+    <li>GCC 14.2.0 (libgcc): <a href="https://gcc.gnu.org/">gcc.gnu.org</a>; the MSYS2 build recipes are at
+      <a href="https://github.com/msys2/MINGW-packages">github.com/msys2/MINGW-packages</a> (package
+      <code>mingw-w64-gcc</code>)</li>
+  </ul>
+  <p>mpg123 and libgcc are loaded as separate DLLs, so you may replace either with your own build of a compatible
+  version.</p>
+
+  <h2><span>This website</span></h2>
+  <p>The headings use the font Bagel Fat One by The Bagel Fat Project Authors, under the SIL Open Font License,
+  Version 1.1 (<a href="fonts/OFL-BagelFatOne.txt">licence</a>).</p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>This software is not provided or supported by Linden Lab, the makers of Second Life.</p>
+    <p class="small">Second Life and Linden Lab are trademarks or registered trademarks of Linden Research, Inc.</p>
+    <p><a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a> · <a href="credits.html">Credits</a> · <a href="https://discord.gg/xcbc9J3KJG">Babygirl Official Discord server</a></p>
+  </div>
+</footer>
+</body>
+</html>

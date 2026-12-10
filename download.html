@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Babygirl, Cottage girl and Goth girl squeeze together for a selfie under autumn trees.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5fa8'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%232b1733'%3Eb%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=0.9.12">
+<link rel="stylesheet" href="style.css?v=0.9.13">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -51,7 +51,8 @@
   <p class="lead">Thanks for trying it! Babygirl is still in alpha, so expect rough edges, and please tell us what breaks.</p>
 
   <div class="box notice">
-    <p><strong>Babygirl is not provided or supported by Linden Lab, the makers of Second Life.</strong></p>
+    <p><strong>Babygirl</strong>, a viewer for Second Life.
+    <strong>This software is not provided or supported by Linden Lab, the makers of Second Life.</strong></p>
     <p>Help with Babygirl: <a href="mailto:support@babygirlviewer.com">support@babygirlviewer.com</a>
     (more on the <a href="support.html">support page</a>).
     How Babygirl handles your data: the <a href="privacy.html">privacy page</a>. Please read it before you install.</p>
@@ -63,37 +64,75 @@
     <li>An NVIDIA or AMD graphics card with a current driver. (Intel graphics: not tested yet.)</li>
     <li>About 40 GB of free disk space: Babygirl's cache can grow to 35 GB.</li>
     <li>16 GB of memory.</li>
-    <li>A Second Life account that logs in without a multi-factor code.</li>
+    <li>A Second Life account. If it uses two-step sign-in (a code from an authenticator app), Babygirl asks you for
+      the code when you log in.</li>
   </ul>
 
   <h2><span>Before you install: good to know</span></h2>
   <ul>
-    <li><strong>Your password is saved on this PC as plain text</strong>, in Babygirl's folder
-      (<code>login_profiles\creds.txt</code>), every time you log in. Other Windows accounts on this PC can't open it,
-      but an administrator can, and so can any program you run. Don't share or upload that folder.</li>
+    <li><strong>Your password is saved on this PC, locked to your Windows user.</strong> Babygirl saves your login in
+      its folder (<code>login_profiles\creds.txt</code>) every time you log in. The password is sealed with Windows'
+      own data protection (DPAPI) for your Windows user, so other Windows accounts on this PC can't open it. Programs
+      you run under your own Windows account could ask Windows to open it, so don't share or upload that folder.</li>
+    <li><strong>Babygirl checks for updates every time you start it.</strong> It asks
+      <code>babygirlviewer.com</code> for a small update file (a plain request with no ID, version or cookie; our web
+      hosts see your IP address). If that file names a newer Babygirl, Babygirl downloads its installer into
+      <code>%LOCALAPPDATA%\Babygirl\updates</code>. This alpha never runs a downloaded installer: it shows a line with a
+      link to this page, and you install the update yourself. To stop the downloads, untick "Install beta updates
+      automatically" in Preferences; the check itself still runs.</li>
+    <li><strong>Each build stops working after a while.</strong> A Babygirl build works for 90 days from the day it was
+      built. In its last 14 days, and for 14 days of grace after that, it shows a short line at login. After the grace
+      period it refuses to start and points you to this page. The update file on our site can also retire a build
+      early: Babygirl then shows only an update window at the login screen.</li>
+    <li><strong>RLV is on.</strong> Babygirl supports RLV (RestrainedLove): scripted objects you wear or sit on can
+      restrict and control your viewer, for example stop you teleporting, keep you seated, or take clothes off your
+      avatar. It is on every time Babygirl starts; you can switch it off for that session in the RLV panel. A script
+      that asks which viewer you use gets the answer "RestrainedLove viewer v3.4.1 (babygirlH)".</li>
     <li><strong>Chat and IM logs are on.</strong> Babygirl keeps your local chat and IMs in its folder. To turn the daily
       logs off, see the <a href="privacy.html">privacy page</a>.</li>
     <li><strong>Ellie (optional, not fully working yet)</strong> is a helper inside Babygirl that talks through <em>your own</em> Claude
-      (Anthropic), Codex (OpenAI) or Gemini (Google) account. If you set her up, what you type to her and the in-world
-      details she looks up to answer you go to that company.</li>
+      (Anthropic), Codex (OpenAI) or Gemini (Google) account. If you set her up and ask her something, what you type to
+      her and the in-world details she looks up to answer you go to that company. Those details can include the names,
+      avatar IDs and positions of people near you, and your own name. The <a href="privacy.html">privacy page</a> lists
+      them all.</li>
     <li><strong>DJ broadcasting (optional)</strong> sends your audio to a stream server you choose. In this alpha, the
       stream password you type is sent to that server unencrypted. Don't use your Second Life password for the
       stream.</li>
-    <li><strong>Sound and music start on.</strong> Click <strong>SND</strong> (sounds) or <strong>MUS</strong>
+    <li><strong>Sound and music start on.</strong> When you arrive on land that has a music stream, Babygirl plays it,
+      and whoever runs that stream can see your IP address. Click <strong>SND</strong> (sounds) or <strong>MUS</strong>
       (parcel music) on the menu bar to mute them; Babygirl remembers. Switching music off only mutes it: the stream
       can keep running silently.</li>
-    <li><strong>Not in this alpha:</strong> voice chat, and logging in to accounts that use a multi-factor code.</li>
+  </ul>
+
+  <h3>Not in Babygirl yet</h3>
+  <p>These Second Life features are not in Babygirl yet:</p>
+  <ul>
+    <li>Voice chat.</li>
+    <li>Media on a prim (web pages and video shown on objects).</li>
+    <li>Building: Babygirl can make a plain cube, and take, delete and attach objects, but it can't edit an object's
+      shape, textures or permissions, or link objects.</li>
+    <li>Editing scripts.</li>
+    <li>Buying objects that are for sale.</li>
+    <li>Uploads other than mesh models: no texture, sound or animation uploads.</li>
+  </ul>
+
+  <h3>Content notice</h3>
+  <ul>
+    <li><strong>Teleport-screen pictures.</strong> While you teleport, Babygirl shows our own cartoon pictures of its
+      characters. 9 of the 47 have suggestive humour (shirtless men, short skirts, a car rocking at a drive-in, a
+      strip-poker scene). None show nudity. They are part of the normal rotation; to leave them out, set the Windows
+      environment variable <code>BABYGIRL_TP_CHEEKY=0</code>.</li>
+    <li><strong>RLV</strong> (above) lets objects made by other people control parts of your viewer and your avatar.</li>
+    <li><strong>Ellie's answers</strong> are written by the AI service you connect her to, not by us.</li>
   </ul>
 
   <h3>Known problems in this alpha</h3>
   <p><strong>Setting up</strong></p>
   <ul>
-    <li>Accounts with 2-step sign-in (multi-factor authentication) can't log in to Babygirl yet; support comes in the next update.</li>
     <li>Babygirl needs a PC with 16 GB of memory. On 8 GB it will stutter badly and may close.</li>
     <li>If Babygirl closes straight away with 'code 3', update your graphics driver (Babygirl needs Vulkan 1.2). Very old or built-in laptop graphics may not work.</li>
     <li>Graphics cards with less than 6 GB of video memory are untested; Babygirl may close with 'code 3' in busy places.</li>
-    <li>Keep the folder Setup suggests (C:\Babygirl). Babygirl can't run from a folder whose name uses non-English letters yet, so if you pick another folder, avoid those, and avoid Program Files.</li>
-    <li>Saved passwords are plain text (see above).</li>
+    <li>Keep the folder Setup suggests (<code>%LOCALAPPDATA%\Programs\Babygirl</code>). Babygirl can't run from a folder whose name uses non-English letters yet, so if you pick another folder, avoid those, and avoid Program Files.</li>
     <li>The "access Adult content" preference can't be changed in Babygirl yet. If you need Adult regions, turn it on once in another viewer (Preferences &gt; General &gt; "I want to access content rated"). The setting is saved on your account and Babygirl uses it.</li>
   </ul>
   <p><strong>Teleports and moving around</strong></p>
@@ -140,6 +179,7 @@
     <dt>SHA-256</dt><dd><code>5ea27bac875ccdd6f8cbd13fbe338a84be6edbbb39eeeeaef5398492c2d6a33b</code></dd>
   </dl>
   <p class="small">If Setup won't run on your PC, email <a href="mailto:support@babygirlviewer.com">support@babygirlviewer.com</a> and we'll help.</p>
+  <p class="small">The open-source software inside Babygirl, with its licences: <a href="credits.html">credits</a>.</p>
   </div>
 
   <h2><span>Install</span></h2>
@@ -154,7 +194,7 @@
       <strong>Run anyway</strong>. Your antivirus may also take a while to check it the first time.</li>
     <li>Click <strong>Next</strong> through the pages. You don't need admin rights. Keep the folder it suggests. If you
       pick another one, avoid Program Files and anything OneDrive syncs (often Desktop and Documents): the cache grows
-      to 35 GB, and your saved password would be uploaded to OneDrive.</li>
+      to 35 GB, and your saved login file would be uploaded to OneDrive.</li>
   </ol>
 
   <h2><span>Start</span></h2>
@@ -172,7 +212,8 @@
   what happened, and what you expected. If Discord says the zip is too big, email it too.</p>
   <p>The zip holds Babygirl's logs, your settings file and your PC's basic specs (Windows version, graphics card, CPU,
   memory, free disk space). The logs show your Second Life name, the places you visited, the Second Life servers you
-  used, and folder paths on your PC. Send logs replaces your Windows user name in them with &lt;user&gt;, and session
+  used, and folder paths on your PC. They can also show other people's names and avatar IDs (for example someone who
+  sent you a group invitation, or whose profile you opened). Send logs replaces your Windows user name in them with &lt;user&gt;, and session
   keys and password fields with &lt;redacted&gt;. The zip never holds your password, your chat or your IMs.</p>
 
   <h2><span>Ellie (optional)</span></h2>
@@ -182,19 +223,24 @@
   <code>setup_ellie_oauth.bat</code> (Codex) or <code>setup_ellie_gemini.bat</code> once.</p>
 
   <h2><span>Updates</span></h2>
-  <p>A newer alpha installs over this one: run its Setup. Your logins, chat and settings stay.</p>
+  <p>A newer alpha installs over this one: run its Setup. Your logins, chat and settings stay. Babygirl also checks for
+  a newer version every time it starts (see "Before you install" above).</p>
 
   <h2><span>Uninstall</span></h2>
-  <p>Start menu &gt; Babygirl &gt; <strong>Uninstall Babygirl</strong> (or Windows Settings &gt; Apps). It removes
-  Babygirl, its cache and its program logs (not your chat history), then asks whether to delete everything else in its
-  folder (your saved logins with your plain-text password, chat and IM history, settings), Ellie's sign-ins and the
-  sound cache. "No" (the default) keeps them all, including the password file.</p>
+  <p>Start menu &gt; Babygirl &gt; <strong>Uninstall Babygirl</strong> (or Windows Settings &gt; Apps). By default it
+  deletes everything Babygirl saved: the program, its cache and logs, your saved logins, chat and IM history and
+  settings, Ellie's sign-ins, your panel layout and the sound cache. To keep your settings and chat history, tick
+  <strong>Keep my settings and chat history</strong> when it asks; closing that question without clicking OK also keeps
+  them. If you installed Babygirl into a folder that holds other things too, it never empties that folder and says so.
+  One folder stays behind: <code>%LOCALAPPDATA%\Babygirl\updates</code> (the update check's folder, which can hold a
+  small state file and a downloaded installer). Delete it yourself if you want it gone.</p>
 </main>
 
 <footer class="site">
   <div class="wrap">
-    <p>Babygirl is not provided or supported by Linden Lab, the makers of Second Life.</p>
-    <p><a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a> · <a href="https://discord.gg/xcbc9J3KJG">Babygirl Official Discord server</a></p>
+    <p>This software is not provided or supported by Linden Lab, the makers of Second Life.</p>
+    <p class="small">Second Life and Linden Lab are trademarks or registered trademarks of Linden Research, Inc.</p>
+    <p><a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a> · <a href="credits.html">Credits</a> · <a href="https://discord.gg/xcbc9J3KJG">Babygirl Official Discord server</a></p>
   </div>
 </footer>
 </body>
