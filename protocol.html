@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Babygirl: where it departs from the Second Life protocol</title>
+<meta name="description" content="Every place where Babygirl&#x27;s use of the Second Life protocol differs from the public documentation, with where it lives in our code.">
+<meta name="theme-color" content="#fff6ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5fa8'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%232b1733'%3Eb%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=0.9.12">
+</head>
+<body class="p-baby">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="mark" href="./">Babygirl <span class="tag">alpha</span></a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="./">Home</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="support.html">Support</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <h1>Where Babygirl departs from the Second Life protocol</h1>
+  <p>Babygirl talks to Second Life with the same protocol any Second Life viewer uses: the login call, the UDP message system and its public message template, the capabilities (HTTPS) system, and the event queue. It was written from the public protocol documentation.</p>
+  <p>This page lists the places where Babygirl does something different from what that documentation describes, or does less. It is updated with every release that changes any of them (see the changelog, <a href="changelog.html">babygirlviewer.com/changelog.html</a>).</p>
+  <p>Nothing on this list hides who or what Babygirl is, and nothing on it is meant to get around a limit that Second Life sets.</p>
+  <p>Every item says where it lives in Babygirl's own source code, as <code>file:line</code> at commit <code>0c9d00837</code> (the current build, after alpha 5).</p>
+  <h2><span>1. How Babygirl identifies itself</span></h2>
+  <ul>
+    <li>Babygirl logs in with the channel name <code>babygirlH</code>, and its version field is that channel name followed by the release number (for example <code>babygirlH 0.5.0.7525</code>). Each release has its own number. Where in our code: <code>app/Babygirl.hs:4037-4039</code>, <code>src/Viewer/Login.hs:263-264</code>.</li>
+    <li>The network card address (<code>mac</code>) and the disk identifier (<code>id0</code>) are sent as the login call expects them: hashed, as 32 lowercase hex characters, never the raw value and never zeros. Babygirl does not disguise or replace them. Where in our code: <code>src/Viewer/LoginMachine.hs:3-9</code>, <code>src/Viewer/Login.hs:269-270</code>.</li>
+    <li>If one of them cannot be read on a computer, Babygirl hashes the next most stable fact it can read about that computer instead (the system volume serial, then the network address, then the computer name). It never sends an empty or made-up value. Where in our code: <code>src/Viewer/LoginMachine.hs:183-212</code>, and <code>:142-159</code> if the whole check fails.</li>
+    <li>When a script asks for the viewer's RLV version (see section 9), the answer names Babygirl: <code>RestrainedLove viewer v3.4.1 (babygirlH)</code>. Where in our code: <code>src/Viewer/RLVState.hs:196-197</code>.</li>
+  </ul>
+  <h2><span>2. Viewer statistics</span></h2>
+  <p>Babygirl does not send the viewer statistics message, and it does not ask for or post to a statistics or metrics capability. Where in our code: the capability list Babygirl asks for at login is <code>app/Babygirl.hs:4051-4096</code> and has no statistics capability in it; no <code>ViewerStats</code> message exists anywhere in Babygirl's source.</p>
+  <h2><span>3. No object cache</span></h2>
+  <p>Babygirl does not keep a cache of region objects between visits.</p>
+  <ul>
+    <li>When it answers a region's handshake, Babygirl sends the flags value <strong>6</strong>: "my object cache for this region is empty", plus "I support server-side appearance". It does <strong>not</strong> set the bit that offers cache-based updates, so the region sends full object data instead of cache notices. Where in our code: <code>src/Viewer/UdpCircuit.hs:1786-1792</code> (what the three bits mean: <code>:1761-1768</code>).</li>
+    <li>If a region still sends "you may already have this object" (a cached-object notice), Babygirl always answers that it does not, and asks for the full object, in batches of up to 255. A notice for an object whose checksum has changed is always asked for again. Where in our code: <code>src/Viewer/UdpCircuit.hs:3370-3426</code>; the "full object" request type: <code>:3489-3497</code>.</li>
+    <li>If a requested object has not arrived after 20 seconds, Babygirl asks again, at most 4 times in total for that object and at most 510 objects in one pass, and never for an object the region removed in the last two minutes. Where in our code: <code>src/Viewer/UdpCircuit.hs:3458-3487</code>, the limit of 4 at <code>:1919-1920</code>, the two minutes at <code>:2052</code>.</li>
+  </ul>
+  <p>The effect is that a region sends Babygirl full object data on every visit.</p>
+  <h2><span>4. Bandwidth settings</span></h2>
+  <p>Babygirl sends its bandwidth settings once, right after the first region handshake, and does not change them during the session. The values are fixed (bits per second, 4,300,000 in total):</p>
+  <table>
+    <tr><th>Category</th><th>Value</th></tr>
+    <tr><td>Resend</td><td>200,000</td></tr>
+    <tr><td>Land</td><td>500,000</td></tr>
+    <tr><td>Wind</td><td>50,000</td></tr>
+    <tr><td>Cloud</td><td>50,000</td></tr>
+    <tr><td>Task (objects)</td><td>2,000,000</td></tr>
+    <tr><td>Texture</td><td>1,000,000</td></tr>
+    <tr><td>Asset</td><td>500,000</td></tr>
+  </table>
+  <p>Where in our code: sent once: <code>src/Viewer/UdpCircuit.hs:1752-1759</code>; the values: <code>:1828-1839</code>.</p>
+  <h2><span>5. Agent updates</span></h2>
+  <ul>
+    <li>Babygirl sends its agent update 10 times per second, at a steady rate, whether or not anything changed. Where in our code: <code>src/Viewer/UdpCircuit.hs:692-758</code> (the 0.1 second wait is <code>:757</code>).</li>
+    <li>The draw distance it reports is the user's own draw distance setting, kept between 16 and 512 metres. Where in our code: <code>src/Viewer/RadiusProbe.hs:160-170</code>, <code>:329-330</code>, <code>:553-554</code>; set at start-up at <code>app/Babygirl.hs:7920-7923</code> and every frame at <code>app/Babygirl.hs:12448-12451</code>.</li>
+  </ul>
+  <h2><span>6. Textures, meshes and other assets</span></h2>
+  <p>All assets are fetched over HTTPS through the capabilities the region gives. Babygirl never asks for textures or other assets over the older UDP transfer messages (no such request exists in Babygirl's source).</p>
+  <p>Limits Babygirl puts on itself:</p>
+  <ul>
+    <li>at most 8 texture downloads at a time, plus at most 8 downloads of avatars' baked textures; Where in our code: <code>src/Viewer/TextureCache.hs:1847-1850</code> and <code>:2685-2694</code>.</li>
+    <li>at most 8 mesh downloads at a time; Where in our code: <code>src/Viewer/MeshCache.hs:3306-3311</code>.</li>
+    <li>at most 24 connections at a time to the asset servers, across textures, meshes, materials, sculpt maps, animations and sounds together. Where in our code: <code>src/Viewer/HttpThrottle.hs:41-53</code> and <code>:71-72</code>.</li>
+  </ul>
+  <p>When a download fails:</p>
+  <ul>
+    <li>a texture is tried again after 5 seconds, then after 15 seconds, then after 1 minute, then every 2 minutes; Babygirl stops asking for that texture after 8 failed tries. Where in our code: <code>src/Viewer/TextureCache.hs:2061-2074</code>, <code>:2140-2157</code>, the 8 tries at <code>:1419-1424</code>.</li>
+    <li>a mesh is tried again after 5 seconds and after 15 seconds; after that a slow background pass tries failed meshes again, at most 8 per pass, with a wait per mesh that doubles up to 1,800 frames (about half a minute at 60 frames per second). It does not give up on a mesh, it only asks rarely. Where in our code: <code>src/Viewer/MeshCache.hs:3988-3999</code>, <code>src/Viewer/RetryBudget.hs:29-60</code>.</li>
+  </ul>
+  <p>The event queue is polled with one request at a time. A quiet poll that ends normally is followed at once by the next one. After an error Babygirl waits 3 seconds, then 6, then 9, and so on (never more than 30), and stops polling that queue after 10 errors in a row. A "not found" answer is tried once more after 3 seconds; a "gone" answer stops that queue at once. Where in our code: <code>src/Viewer/EventQueue.hs:186-265</code>.</p>
+  <h2><span>7. Reliable messages</span></h2>
+  <p>Babygirl acknowledges every reliable message it receives, as the protocol requires. Where in our code: <code>src/Viewer/UdpCircuit.hs:890-891</code> and <code>:7365-7377</code>.</p>
+  <p>For its own reliable messages, Babygirl does not keep a general resend queue: most are sent once, and it does not act on the acknowledgements it gets back. Where in our code: <code>src/Viewer/UdpCircuit.hs:7361-7362</code>.</p>
+  <p>The message that opens a region connection is retried, at most 15 times, 3 seconds apart. Where in our code: <code>src/Viewer/Login.hs:615-630</code>. (For the other re-sent message, see section 11.)</p>
+  <h2><span>8. Messages Babygirl does not send</span></h2>
+  <ul>
+    <li>Viewer effects: look-at, point-at and selection beams. Other people do not see where a Babygirl user is looking or pointing.</li>
+    <li>Field of view and window size reports.</li>
+  </ul>
+  <p>Where in our code: none of these messages has a sender anywhere in Babygirl's source.</p>
+  <p>Messages Babygirl does not understand are counted and ignored; it never answers them. Where in our code: <code>src/Viewer/UdpCircuit.hs:961</code>, <code>:1038</code>, <code>:1048</code>.</p>
+  <h2><span>9. RLV</span></h2>
+  <p>Babygirl implements the RLV scripting interface, which lets objects the user wears or owns restrict or drive parts of the user's own viewer. Commands arrive as the interface describes, and Babygirl answers version queries in that interface's own format, naming Babygirl (see section 1). RLV only ever affects the viewer of the person using it. Where in our code: <code>src/Viewer/RLVState.hs:196-197</code>.</p>
+  <h2><span>10. Things Babygirl does not do yet</span></h2>
+  <ul>
+    <li><strong>Mute list.</strong> Babygirl's mute list is kept on your computer, in a file. It is not read from or written to your Second Life account. Where in our code: <code>src/Viewer/GUI/PanelState.hs:2779-2796</code>; Babygirl has no sender for the account mute list messages.</li>
+    <li><strong>Appearance.</strong> Babygirl relies on the server to bake avatar textures. It never bakes or uploads them itself. Where in our code: no baked-texture upload exists in Babygirl's source or in its capability list (<code>app/Babygirl.hs:4051-4096</code>).</li>
+    <li><strong>Voice.</strong> Voice chat is not connected in current builds: the voice connection functions do nothing yet. Where in our code: <code>src/Viewer/VoiceFFI.hs:2-6</code> and <code>:113-115</code>.</li>
+    <li><strong>Uploads.</strong> The only asset Babygirl can upload is a mesh model, through the standard upload capability. Where in our code: <code>src/Viewer/Mesh/Upload.hs:230-234</code>, started from <code>src/Viewer/Frame/UIEventTail.hs:173-183</code> (the only use of that capability).</li>
+  </ul>
+  <h2><span>11. Extra requests Babygirl makes</span></h2>
+  <p><strong>Interest list refreshes.</strong> Babygirl asks the region to refresh what it is sending (the interest list capability, a POST in its default mode) at fixed points:</p>
+  <ul>
+    <li>once while logging in, and once more about 4 seconds later if the account has an outfit folder, so worn attachments arrive; Where in our code: <code>app/Babygirl.hs:4934-4968</code> and <code>:4518-4546</code>.</li>
+    <li>once on arriving from a teleport, and again 10 and 12.5 seconds after the teleport; Where in our code: <code>src/Viewer/TeleportHandler.hs:682-700</code>, <code>app/Babygirl.hs:15350-15404</code>.</li>
+    <li>once more after a teleport if the region has still sent no objects when the loading screen ends. Where in our code: <code>src/Viewer/TeleportHandler.hs:723-740</code>.</li>
+  </ul>
+  <p><strong>Login settle check.</strong> Once per session, while the world first loads, Babygirl waits for the scene to go quiet. If at that point fewer than 26 avatar (rigged mesh) draws are on screen, it sends the "complete agent movement" message again and refreshes the interest list once more, then waits for the scene to go quiet again. This repeats at most 20 times, and never after the first 900 frames. Where in our code: <code>app/Babygirl.hs:25520-25566</code>; the count of 20 is per session (<code>:4516</code>), and the check runs only until the first settle (<code>:8210</code>).</p>
+  <p><strong>Teleport retries.</strong> A refused teleport is not retried. The one exception is "region full, try again", which is tried again at most 3 times in total, 1 second apart. Where in our code: <code>src/Viewer/TeleportFailurePolicy.hs:44-64</code>, <code>src/Viewer/TeleportHandler.hs:115-116</code> and <code>:201-205</code>.</p>
+  <p><strong>Material capabilities it does not call.</strong> At login Babygirl asks for three material-editing capabilities. With them granted, the region sends material overrides for the objects around you. Babygirl never calls those three addresses. Where in our code: <code>app/Babygirl.hs:4060-4064</code>.</p>
+  <h2><span>Changes since the previous version of this page (13 November 2026)</span></h2>
+  <ul>
+    <li>The draw distance Babygirl reports now follows the user's setting (16 to 512 metres); it was fixed at 128.</li>
+    <li>Accounts with multi-factor authentication can now log in. Where in our code: <code>src/Viewer/Login.hs:254-257</code>, <code>src/Viewer/LoginMfa.hs:73-74</code> and <code>:113-115</code>.</li>
+    <li>Babygirl now sends typing notices in instant messages, so that line has left section 8. Where in our code: <code>src/Viewer/GUI/EventHandlers.hs:4699-4724</code>.</li>
+    <li>Added: the handshake flags value (section 3), the exact texture retry times (section 6), the event queue stop rules (section 6), the login settle check, teleport retries and material capabilities (section 11).</li>
+  </ul>
+  <h2><span>Questions</span></h2>
+  <p>If you see Babygirl doing something to a region or a service that this page does not describe, please tell us: support@babygirlviewer.com.</p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Babygirl is not provided or supported by Linden Lab, the makers of Second Life.</p>
+    <p><a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a> · <a href="https://discord.gg/xcbc9J3KJG">Babygirl Official Discord server</a></p>
+  </div>
+</footer>
+</body>
+</html>
