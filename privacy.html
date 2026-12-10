@@ -94,14 +94,16 @@
   own web browser.)</p>
   <h3>Automatic</h3>
   <ul>
-    <li><strong>Update check, only if you allow it.</strong> The first time you start Babygirl, it asks whether it may
-      check for updates; until you answer, and if you say No, it makes no check. If you say Yes, every time you start
-      Babygirl it makes one plain request for
+    <li><strong>Update check, only if you allow it.</strong> The first time you log in, the "Before you start" window
+      asks "Check babygirlviewer.com for updates and download them?", with no answer picked for you. Until you click
+      <strong>Yes, check for updates</strong>, Babygirl makes no update check at all. After a Yes, from the next time
+      you start Babygirl, it makes one plain request each time it starts for
       <code>https://babygirlviewer.com/beta/manifest.json</code>. It sends no ID, no version and no cookie; our web
       hosts (GitHub and Cloudflare) see your IP address, as for any visit to this site. If that file names a newer
       Babygirl, Babygirl downloads the installer from the address the file gives, into
       <code>%LOCALAPPDATA%\Babygirl\updates</code>. This alpha never runs a downloaded installer; you install updates
-      yourself. Unticking "Install beta updates automatically" in Preferences stops the downloads, not the check.</li>
+      yourself. Unticking "Check babygirlviewer.com for updates and download them" in Preferences &gt; Network stops
+      the check and the downloads.</li>
     <li><strong>Parcel music</strong> is on when you first start Babygirl. When you arrive on land that has a music
       stream, Babygirl connects to it. That stream is run by whoever set it up, and they can see your IP address.
       Clicking <strong>MUS</strong> on the menu bar mutes it (Babygirl remembers), but the stream can keep running
@@ -115,8 +117,11 @@
       Then what you type to her, your conversation with her, and the in-world details she looks up to answer you are
       sent to the company you chose: your own Claude account (Anthropic; the default), Codex (OpenAI) or Gemini
       (Google), through that company's own command-line tool, or OpenAI directly if you give her your own OpenAI API
-      key. Its terms apply. Babygirl sends her no Second Life names, yours or anyone else's. The details she can look
-      up are: how many people are near you and where they are, without their names; your inventory (search results, what you're wearing, recent items); your
+      key. Its terms apply. Babygirl sends her no Second Life usernames and no avatar IDs, yours or anyone else's:
+      people near you go to her as "you", "avatar 1", "avatar 2" and so on, and Babygirl puts their names back only on
+      your screen. What you type to her goes as you typed it, so a name you type goes too. The details she can look
+      up are: the positions of up to 100 people near you, under those stand-ins; your inventory (search results, what
+      you're wearing, recent items); your
       saved outfits and landmarks; how many people are in the regions of your saved landmarks; and the parcel music
       playing.</li>
   </ul>

@@ -78,14 +78,20 @@
       <a href="https://github.com/zserge/jsmn">github.com/zserge/jsmn</a></li>
   </ul>
 
-  <h2><span>Second Life avatar parameter data (Linden Research, Inc.)</span></h2>
-  <p><code>babygirl.exe</code> contains a table of avatar visual parameters, <code>src/Viewer/VisualParamData.hs</code>.
-  Our script <code>tools/extract_visual_params.py</code> generates that table from <code>avatar_lad.xml</code>, a data
-  file of the Second Life viewer.</p>
+  <h2><span>Second Life avatar data (Linden Research, Inc.)</span></h2>
+  <p><code>babygirl.exe</code> contains avatar data from two data files of the Second Life viewer, copyright Linden
+  Research, Inc., and licensed under the GNU Lesser General Public License, version 2.1:</p>
+  <ul>
+    <li><strong><code>avatar_lad.xml</code></strong>: the table of avatar visual parameters,
+      <code>src/Viewer/VisualParamData.hs</code>. Our script <code>tools/extract_visual_params.py</code> generates that
+      table from <code>avatar_lad.xml</code>.</li>
+    <li><strong><code>avatar_skeleton.xml</code></strong>: the avatar skeleton tables (joints, their positions and
+      parents).</li>
+  </ul>
   <p><code>avatar_lad.xml: Copyright Linden Research, Inc.</code><br>
   <code>Licensed under the GNU Lesser General Public License, version 2.1.</code></p>
   <p>The full text of the GNU Lesser General Public License version 2.1 is in <code>licenses/LGPL-2.1.txt</code>.
-  This section is worded as in <code>THIRD-PARTY-NOTICES.md</code>, which ships in Babygirl's folder.</p>
+  Our tables made from these files, and the licence text: <a href="lgpl/">LGPL material in Babygirl</a>.</p>
 
   <h2><span>Source code for the LGPL and GPL components</span></h2>
   <p>mpg123 and libgcc are free software. Their complete source code for the versions above is available from the
