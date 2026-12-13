@@ -412,3 +412,25 @@ footer.site a { color: var(--ink); }
 @media (prefers-reduced-motion: no-preference) {
   .button { transition: transform 0.08s ease, box-shadow 0.08s ease; }
 }
+
+/* Downloads-paused banner (v0.9.24, owner ask 12-13: big and obvious) */
+.paused-banner {
+  background: var(--pink-soft);
+  border: 3px solid var(--pink);
+  border-radius: 14px;
+  box-shadow: 5px 5px 0 var(--pink-ink);
+  padding: 18px 22px;
+  margin: 18px 0 22px;
+  text-align: center;
+}
+.paused-banner .paused-big {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--pink-ink);
+  margin: 0 0 8px;
+}
+.paused-banner > :last-child { margin-bottom: 0; }
+@media (max-width: 600px) {
+  .paused-banner .paused-big { font-size: 1.4rem; }
+}
