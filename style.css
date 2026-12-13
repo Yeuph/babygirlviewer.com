@@ -420,7 +420,7 @@ footer.site a { color: var(--ink); }
   border-radius: 14px;
   box-shadow: 5px 5px 0 var(--pink-ink);
   padding: 18px 22px;
-  margin: 18px 0 22px;
+  margin: 30px 0 24px;
   text-align: center;
 }
 .paused-banner .paused-big {
@@ -429,6 +429,7 @@ footer.site a { color: var(--ink); }
   line-height: 1.25;
   color: var(--pink-ink);
   margin: 0 0 8px;
+  text-wrap: balance;
 }
 .paused-banner > :last-child { margin-bottom: 0; }
 @media (max-width: 600px) {
