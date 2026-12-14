@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Babygirl: Second Life data files (LGPL 2.1)</title>
-<meta name="description" content="The two Second Life viewer data files whose data Babygirl contains, published under the LGPL 2.1.">
+<title>OpenGirl: LGPL 2.1 source and data files</title>
+<meta name="description" content="The mpg123 source code and the two Second Life viewer data files, published under the LGPL 2.1.">
 <meta name="theme-color" content="#fff6ee">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5fa8'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%232b1733'%3Eb%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="../style.css?v=0.9.25">
@@ -27,12 +27,29 @@
 </header>
 
 <main id="main" class="wrap">
-  <h1>Second Life data files (LGPL 2.1)</h1>
-  <p class="lead">Babygirl contains data taken from two data files of the Second Life viewer. Linden Lab publishes
-  those files under the GNU Lesser General Public License, version 2.1. Here are both files, exactly as Linden Lab
-  publishes them.</p>
+  <h1>LGPL 2.1 source and data files</h1>
+  <p class="lead">Two parts of Babygirl are published under the GNU Lesser General Public License, version 2.1: the
+  mpg123 audio library, and data taken from two data files of the Second Life viewer. Here is the source of both,
+  exactly as their makers publish it.</p>
 
-  <h2><span>The files</span></h2>
+  <h2><span>mpg123 source code</span></h2>
+  <p>Babygirl's download includes <code>libmpg123-0.dll</code>, mpg123 version 1.32.10, unchanged.</p>
+  <ul>
+    <li><a href="mpg123-1.32.10.tar.bz2"><code>mpg123-1.32.10.tar.bz2</code></a>: the complete source code of mpg123
+      1.32.10. It builds <code>libmpg123-0.dll</code>, the mpg123 library in Babygirl's download.<br>
+      sha256 <code>87b2c17fe0c979d3ef38eeceff6362b35b28ac8589fbf1854b5be75c9ab6557c</code></li>
+    <li><a href="mpg123-1.32.10.tar.bz2.sig"><code>mpg123-1.32.10.tar.bz2.sig</code></a>: the mpg123 project's own
+      signature for that file.</li>
+  </ul>
+  <p>Our copy is the file the mpg123 project publishes at
+  <a href="https://www.mpg123.de/download/">www.mpg123.de/download/</a>. We checked it on 2026-12-14: its signature
+  is good (signing key <code>D021 FF8E CF4B E097 19D6 1A27 231C 4CBC 60D5 CAFE</code>, Thomas Orgis, the mpg123
+  maintainer), and it is identical to the copy on the project's SourceForge page.</p>
+
+  <h2><span>Second Life data files</span></h2>
+  <p>Babygirl contains data taken from two data files of the Second Life viewer. Linden Lab publishes those files
+  under the GNU Lesser General Public License, version 2.1. Here are both files, exactly as Linden Lab publishes
+  them.</p>
   <ul>
     <li><a href="avatar_lad.xml"><code>avatar_lad.xml</code></a>: the avatar shape and appearance parameters, and the
       attachment points (names, joints, positions, rotations).<br>
@@ -40,10 +57,11 @@
     <li><a href="avatar_skeleton.xml"><code>avatar_skeleton.xml</code></a>: the avatar's joints (names, parents,
       positions) and collision volumes (scales, rotations).<br>
       sha256 <code>adf352f0f4a65f19cbfd4665fc71c0450bc0a23a489ac6eb52987e343f221e19</code></li>
-    <li><a href="LGPL-2.1.txt"><code>LGPL-2.1.txt</code></a>: the full text of the licence.</li>
   </ul>
+  <p><a href="LGPL-2.1.txt"><code>LGPL-2.1.txt</code></a>: the full text of the licence, for both mpg123 and these
+  two files.</p>
 
-  <h2><span>Where these copies come from</span></h2>
+  <h2><span>Where the Second Life files come from</span></h2>
   <p>Linden Lab's public viewer repository, <a href="https://github.com/secondlife/viewer">github.com/secondlife/viewer</a>,
   branch <code>develop</code> at commit <code>7cf7086aa95a87aa6eee6c4cfcef1bf9979b835d</code>, folder
   <code>indra/newview/character/</code>. We did not change either file.</p>
