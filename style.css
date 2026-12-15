@@ -1,5 +1,5 @@
 /* Babygirl site v0.4 "pretty". Plain CSS, no scripts, nothing loaded from outside this site.
-   Three personas, three colours: Babygirl pink, Goth girl violet, Cottage girl green.
+   Three personas, three colours: CaliGirl pink, Goth girl violet, Cottage girl green.
    The heading font (Bagel Fat One, SIL OFL 1.1) is served from fonts/, not from a CDN. */
 
 @font-face {
@@ -32,7 +32,7 @@
   --butter: #ffd65c;
   --butter-soft: #fff0bd;
 
-  /* The page's own persona colour. Default: Babygirl pink. */
+  /* The page's own persona colour. Default: CaliGirl pink. */
   --accent: var(--pink);
   --accent-soft: var(--pink-soft);
   --accent-ink: var(--pink-ink);
