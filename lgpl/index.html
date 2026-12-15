@@ -13,7 +13,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap">
-    <a class="mark" href="../">Babygirl <span class="tag">alpha</span></a>
+    <a class="mark" href="../">OpenGirl <span class="tag">alpha</span></a>
     <nav aria-label="Site">
       <ul>
         <li><a href="../">Home</a></li>
@@ -28,15 +28,15 @@
 
 <main id="main" class="wrap">
   <h1>LGPL 2.1 source and data files</h1>
-  <p class="lead">Two parts of Babygirl are published under the GNU Lesser General Public License, version 2.1: the
+  <p class="lead">Two parts of OpenGirl are published under the GNU Lesser General Public License, version 2.1: the
   mpg123 audio library, and data taken from two data files of the Second Life viewer. Here is the source of both,
   exactly as their makers publish it.</p>
 
   <h2><span>mpg123 source code</span></h2>
-  <p>Babygirl's download includes <code>libmpg123-0.dll</code>, mpg123 version 1.32.10, unchanged.</p>
+  <p>OpenGirl's download includes <code>libmpg123-0.dll</code>, mpg123 version 1.32.10, unchanged.</p>
   <ul>
     <li><a href="mpg123-1.32.10.tar.bz2"><code>mpg123-1.32.10.tar.bz2</code></a>: the complete source code of mpg123
-      1.32.10. It builds <code>libmpg123-0.dll</code>, the mpg123 library in Babygirl's download.<br>
+      1.32.10. It builds <code>libmpg123-0.dll</code>, the mpg123 library in OpenGirl's download.<br>
       sha256 <code>87b2c17fe0c979d3ef38eeceff6362b35b28ac8589fbf1854b5be75c9ab6557c</code></li>
     <li><a href="mpg123-1.32.10.tar.bz2.sig"><code>mpg123-1.32.10.tar.bz2.sig</code></a>: the mpg123 project's own
       signature for that file.</li>
@@ -47,7 +47,7 @@
   maintainer), and it is identical to the copy on the project's SourceForge page.</p>
 
   <h2><span>Second Life data files</span></h2>
-  <p>Babygirl contains data taken from two data files of the Second Life viewer. Linden Lab publishes those files
+  <p>OpenGirl contains data taken from two data files of the Second Life viewer. Linden Lab publishes those files
   under the GNU Lesser General Public License, version 2.1. Here are both files, exactly as Linden Lab publishes
   them.</p>
   <ul>
@@ -66,25 +66,25 @@
   branch <code>develop</code> at commit <code>7cf7086aa95a87aa6eee6c4cfcef1bf9979b835d</code>, folder
   <code>indra/newview/character/</code>. We did not change either file.</p>
 
-  <h2><span>How we checked that they match what is in Babygirl</span></h2>
-  <p>Checked on 2026-12-09 against Babygirl source commit <code>0c9d00837</code>:</p>
+  <h2><span>How we checked that they match what is in OpenGirl</span></h2>
+  <p>Checked on 2026-12-09 against OpenGirl source commit <code>0c9d00837</code>:</p>
   <ul>
     <li>Our script <code>tools/extract_visual_params.py</code>, run on this <code>avatar_lad.xml</code>, makes a
-      table identical to the one in Babygirl (<code>src/Viewer/VisualParamData.hs</code>). Only the line endings
+      table identical to the one in OpenGirl (<code>src/Viewer/VisualParamData.hs</code>). Only the line endings
       differ, because the script ran on Windows.</li>
-    <li>Babygirl's <code>src/Viewer/Skeleton.hs</code> was typed in by hand, not generated, so we compared it
+    <li>OpenGirl's <code>src/Viewer/Skeleton.hs</code> was typed in by hand, not generated, so we compared it
       value by value. All 158 joint names, parents and positions, all 26 collision volume scales and rotations,
       and all 11 body height values equal the values in these two files. So do the name and position (to within a
-      millimetre) of all 47 attachment points Babygirl lists, and the rotation of the 3 that have one.</li>
-    <li>There are four differences in how Babygirl stores this data:
+      millimetre) of all 47 attachment points OpenGirl lists, and the rotation of the 3 that have one.</li>
+    <li>There are four differences in how OpenGirl stores this data:
       <ol>
-        <li>Babygirl keeps the pelvis at the origin of its skeleton table and stores the pelvis height
+        <li>OpenGirl keeps the pelvis at the origin of its skeleton table and stores the pelvis height
           (1.067 m) as a separate value.</li>
-        <li>Babygirl numbers the left-leg and right-leg collision volumes in the opposite order to Linden's
+        <li>OpenGirl numbers the left-leg and right-leg collision volumes in the opposite order to Linden's
           file.</li>
-        <li>Babygirl hangs the "Avatar Center" attachment point on the pelvis joint. Linden's file hangs it on
-          the root joint, and Babygirl has no separate root joint.</li>
-        <li>Babygirl leaves out the eight HUD attachment points (numbers 31 to 38).</li>
+        <li>OpenGirl hangs the "Avatar Center" attachment point on the pelvis joint. Linden's file hangs it on
+          the root joint, and OpenGirl has no separate root joint.</li>
+        <li>OpenGirl leaves out the eight HUD attachment points (numbers 31 to 38).</li>
       </ol>
     </li>
   </ul>
@@ -92,8 +92,8 @@
 
 <footer class="site">
   <div class="wrap">
-    <p>Babygirl is not provided or supported by Linden Lab, the makers of Second Life.</p>
-    <p><a href="../faq.html">FAQ</a> · <a href="../privacy.html">Privacy</a> · <a href="../support.html">Support</a> · <a href="https://discord.gg/xcbc9J3KJG">Babygirl Official Discord server</a> · <a href="https://www.reddit.com/r/BabygirlViewer/">Reddit: r/BabygirlViewer</a></p>
+    <p>OpenGirl is not provided or supported by Linden Lab, the makers of Second Life.</p>
+    <p><a href="../faq.html">FAQ</a> · <a href="../privacy.html">Privacy</a> · <a href="../support.html">Support</a> · <a href="https://discord.gg/xcbc9J3KJG">OpenGirl Official Discord server</a> · <a href="https://www.reddit.com/r/BabygirlViewer/">Reddit: r/OpenGirlViewer</a></p>
   </div>
 </footer>
 </body>
