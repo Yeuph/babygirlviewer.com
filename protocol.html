@@ -44,9 +44,9 @@
   <h2><span>3. No object cache</span></h2>
   <p>OpenGirl does not keep a cache of region objects between visits.</p>
   <ul>
-    <li>When it answers a region's handshake, OpenGirl sends the flags value <strong>6</strong>: "my object cache for this region is empty", plus "I support server-side appearance". It does <strong>not</strong> set the bit that offers cache-based updates, so the region sends full object data instead of cache notices. Where in our code: <code>src/Viewer/UdpCircuit.hs:1818-1824</code> (what the three bits mean: <code>:1761-1768</code>).</li>
-    <li>If a region still sends "you may already have this object" (a cached-object notice), OpenGirl always answers that it does not, and asks for the full object, in batches of up to 255. A notice for an object whose checksum has changed is always asked for again. Where in our code: <code>src/Viewer/UdpCircuit.hs:3436-3492</code>; the "full object" request type: <code>:3489-3497</code>.</li>
-    <li>If a requested object has not arrived after 20 seconds, OpenGirl asks again, at most 4 times in total for that object and at most 510 objects in one pass, and never for an object the region removed in the last two minutes. Where in our code: <code>src/Viewer/UdpCircuit.hs:3524-3553</code>, the limit of 4 at <code>:1951-1952</code>, the two minutes at <code>:2052</code>.</li>
+    <li>When it answers a region's handshake, OpenGirl sends the flags value <strong>6</strong>: "my object cache for this region is empty", plus "I support server-side appearance". It does <strong>not</strong> set the bit that offers cache-based updates, so the region sends full object data instead of cache notices. Where in our code: <code>src/Viewer/UdpCircuit.hs:1818-1824</code> (what the three bits mean: <code>:1795-1800</code>).</li>
+    <li>If a region still sends "you may already have this object" (a cached-object notice), OpenGirl always answers that it does not, and asks for the full object, in batches of up to 255. A notice for an object whose checksum has changed is always asked for again. Where in our code: <code>src/Viewer/UdpCircuit.hs:3436-3492</code>; the "full object" request type: <code>:3556-3563</code>.</li>
+    <li>If a requested object has not arrived after 20 seconds, OpenGirl asks again, at most 4 times in total for that object and at most 510 objects in one pass, and never for an object the region removed in the last two minutes. Where in our code: <code>src/Viewer/UdpCircuit.hs:3524-3553</code>, the limit of 4 at <code>:1951-1952</code>, the two minutes at <code>:1170-1172</code>.</li>
   </ul>
   <p>The effect is that a region sends OpenGirl full object data on every visit.</p>
   <h2><span>4. Bandwidth settings</span></h2>
@@ -61,10 +61,10 @@
     <tr><td>Texture</td><td>1,000,000</td></tr>
     <tr><td>Asset</td><td>500,000</td></tr>
   </table>
-  <p>Where in our code: sent once: <code>src/Viewer/UdpCircuit.hs:1784-1791</code>; the values: <code>:1828-1839</code>.</p>
+  <p>Where in our code: sent once: <code>src/Viewer/UdpCircuit.hs:1784-1791</code>; the values: <code>:1863-1871</code>.</p>
   <h2><span>5. Agent updates</span></h2>
   <ul>
-    <li>OpenGirl sends its agent update 10 times per second, at a steady rate, whether or not anything changed. Where in our code: <code>src/Viewer/UdpCircuit.hs:700-766</code> (the 0.1 second wait is <code>:757</code>).</li>
+    <li>OpenGirl sends its agent update 10 times per second, at a steady rate, whether or not anything changed. Where in our code: <code>src/Viewer/UdpCircuit.hs:700-766</code> (the 0.1 second wait is <code>:765</code>).</li>
     <li>The draw distance it reports is the user's own draw distance setting, kept between 16 and 512 metres. Where in our code: <code>src/Viewer/RadiusProbe.hs:160-170</code>, <code>:329-330</code>, <code>:553-554</code>; set at start-up at <code>app/OpenGirl.hs:7985-7988</code> and every frame at <code>app/OpenGirl.hs:12557-12560</code>.</li>
   </ul>
   <h2><span>6. Textures, meshes and other assets</span></h2>
@@ -104,17 +104,17 @@
   <h2><span>11. Extra requests OpenGirl makes</span></h2>
   <p><strong>Interest list refreshes.</strong> OpenGirl asks the region to refresh what it is sending (the interest list capability, a POST in its default mode) at fixed points:</p>
   <ul>
-    <li>once while logging in, and once more about 4 seconds later if the account has an outfit folder, so worn attachments arrive; Where in our code: <code>app/OpenGirl.hs:4974-5008</code> and <code>:4519-4547</code>.</li>
+    <li>once while logging in, and once more about 4 seconds later if the account has an outfit folder, so worn attachments arrive; Where in our code: <code>app/OpenGirl.hs:4974-5008</code> and <code>:4552-4587</code>.</li>
     <li>once on arriving from a teleport, and again 10 and 12.5 seconds after the teleport; Where in our code: <code>src/Viewer/TeleportHandler.hs:682-700</code>, <code>app/OpenGirl.hs:15459-15513</code>.</li>
     <li>once more after a teleport if the region has still sent no objects when the loading screen ends. Where in our code: <code>src/Viewer/TeleportHandler.hs:723-740</code>.</li>
   </ul>
-  <p><strong>Login settle check.</strong> Once per session, while the world first loads, OpenGirl waits for the scene to go quiet. If at that point fewer than 26 avatar (rigged mesh) draws are on screen, it sends the "complete agent movement" message again and refreshes the interest list once more, then waits for the scene to go quiet again. This repeats at most 20 times, and never after the first 900 frames. Where in our code: <code>app/OpenGirl.hs:25639-25685</code>; the count of 20 is per session (<code>:4517</code>), and the check runs only until the first settle (<code>:8211</code>).</p>
+  <p><strong>Login settle check.</strong> Once per session, while the world first loads, OpenGirl waits for the scene to go quiet. If at that point fewer than 26 avatar (rigged mesh) draws are on screen, it sends the "complete agent movement" message again and refreshes the interest list once more, then waits for the scene to go quiet again. This repeats at most 20 times, and never after the first 900 frames. Where in our code: <code>app/OpenGirl.hs:25639-25685</code>; the count of 20 is per session (<code>:4550</code>), and the check runs only until the first settle (<code>:25694</code>).</p>
   <p><strong>Teleport retries.</strong> A refused teleport is not retried. The one exception is "region full, try again", which is tried again at most 3 times in total, 1 second apart. Where in our code: <code>src/Viewer/TeleportFailurePolicy.hs:44-64</code>, <code>src/Viewer/TeleportHandler.hs:115-116</code> and <code>:201-205</code>.</p>
   <p><strong>Material capabilities it does not call.</strong> At login OpenGirl asks for three material-editing capabilities. With them granted, the region sends material overrides for the objects around you. OpenGirl never calls those three addresses. Where in our code: <code>app/OpenGirl.hs:4094-4098</code>.</p>
   <h2><span>Changes since the previous version of this page (13 November 2026)</span></h2>
   <ul>
     <li>The draw distance OpenGirl reports now follows the user's setting (16 to 512 metres); it was fixed at 128.</li>
-    <li>Accounts with multi-factor authentication can now log in. Where in our code: <code>src/Viewer/Login.hs:254-257</code>, <code>src/Viewer/LoginMfa.hs:73-74</code> and <code>:113-115</code>.</li>
+    <li>Accounts with multi-factor authentication can now log in. Where in our code: <code>src/Viewer/Login.hs:254-257</code>, <code>src/Viewer/LoginMfa.hs:73-77</code> and <code>:113-115</code>.</li>
     <li>OpenGirl now sends typing notices in instant messages, so that line has left section 8. Where in our code: <code>src/Viewer/GUI/EventHandlers.hs:4713-4738</code>.</li>
     <li>Added: the handshake flags value (section 3), the exact texture retry times (section 6), the event queue stop rules (section 6), the login settle check, teleport retries and material capabilities (section 11).</li>
   </ul>
