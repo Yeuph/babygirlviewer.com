@@ -37,7 +37,7 @@
     <li>OpenGirl logs in with the channel name <code>babygirlH</code>, and its version field is that channel name followed by the release number (for example <code>babygirlH 0.6.0.7555</code>). Each release has its own number. Where in our code: <code>app/Babygirl.hs:4038-4040</code>, <code>src/Viewer/Login.hs:263-264</code>.</li>
     <li>The network card address (<code>mac</code>) and the disk identifier (<code>id0</code>) are sent as the login call expects them: hashed, as 32 lowercase hex characters, never the raw value and never zeros. OpenGirl does not disguise or replace them. Where in our code: <code>src/Viewer/LoginMachine.hs:3-9</code>, <code>src/Viewer/Login.hs:269-270</code>.</li>
     <li>If one of them cannot be read on a computer, OpenGirl hashes the next most stable fact it can read about that computer instead (the system volume serial, then the network address, then the computer name). It never sends an empty or made-up value. Where in our code: <code>src/Viewer/LoginMachine.hs:183-212</code>, and <code>:142-159</code> if the whole check fails.</li>
-    <li>When a script asks for the viewer's RLV version (see section 9), the answer names OpenGirl: <code>RestrainedLove viewer v3.4.1 (babygirlH)</code>. Where in our code: <code>src/Viewer/RLVState.hs:196-197</code>.</li>
+    <li>When a script asks for the viewer's RLV version (see section 9), the answer names OpenGirl: <code>RestrainedLove viewer v3.4.1 (OpenGirl)</code>. Where in our code: <code>src/Viewer/RLVState.hs:196-197</code>.</li>
   </ul>
   <h2><span>2. Viewer statistics</span></h2>
   <p>OpenGirl does not send the viewer statistics message, and it does not ask for or post to a statistics or metrics capability. Where in our code: the capability list OpenGirl asks for at login is <code>app/Babygirl.hs:4052-4097</code> and has no statistics capability in it; no <code>ViewerStats</code> message exists anywhere in OpenGirl's source.</p>
@@ -125,7 +125,7 @@
 <footer class="site">
   <div class="wrap">
     <p>OpenGirl is not provided or supported by Linden Lab, the makers of Second Life.</p>
-    <p><a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a> · <a href="https://discord.gg/xcbc9J3KJG">OpenGirl Official Discord server</a> · <a href="https://www.reddit.com/r/BabygirlViewer/">Reddit: r/OpenGirlViewer</a></p>
+    <p><a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a> · <a href="https://discord.gg/xcbc9J3KJG">OpenGirl Official Discord server</a></p>
   </div>
 </footer>
 </body>

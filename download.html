@@ -82,7 +82,7 @@
       Until you click Yes, OpenGirl makes no update check at all. After a Yes, from the next time you start OpenGirl,
       it asks <code>opengirlviewer.com</code> for a small update file each time it starts (a plain request with no ID,
       version or cookie; our web hosts see your IP address). If that file names a newer OpenGirl, OpenGirl downloads its
-      installer into <code>%LOCALAPPDATA%\Babygirl\updates</code>. This alpha never runs a downloaded installer: it
+      installer into <code>%LOCALAPPDATA%\OpenGirl\updates</code> (or <code>%LOCALAPPDATA%\Babygirl\updates</code> if you had a Babygirl alpha before). This alpha never runs a downloaded installer: it
       shows a line with a link to this page, and you install the update yourself. To change your answer, use the
       checkbox "Check opengirlviewer.com for updates and download them" in Preferences &gt; Network: unticking it stops
       the check and the downloads.</li>
@@ -97,7 +97,7 @@
       <strong>Yes, turn on RLV</strong> and <strong>No, keep RLV off</strong>; no answer is picked for you. Until you
       click Yes, RLV is off; a Yes turns it on at once. OpenGirl remembers your answer. To change it, use
       <strong>RLV Enabled</strong> in the RLV Status panel. When RLV is on, a script that asks which viewer you use gets
-      the answer "RestrainedLove viewer v3.4.1 (babygirlH)". As the window says: "You can change these any time: updates
+      the answer "RestrainedLove viewer v3.4.1 (OpenGirl)". As the window says: "You can change these any time: updates
       in Preferences &gt; Network, RLV in the RLV Status panel."</li>
     <li><strong>Chat and IM logs are on.</strong> OpenGirl keeps your local chat and IMs in its folder. To turn the daily
       logs off, see the <a href="privacy.html">privacy page</a>.</li>
@@ -245,7 +245,7 @@
   <p>Start menu &gt; OpenGirl &gt; <strong>Uninstall OpenGirl</strong> (or Windows Settings &gt; Apps). By default it
   deletes everything OpenGirl saved: the program, its cache and logs, your saved logins, chat and IM history and
   settings, Ellie's sign-ins, your panel layout and the sound cache, and the update folder
-  (<code>%LOCALAPPDATA%\Babygirl\updates</code>, which can hold a downloaded installer). To keep your settings and chat
+  (<code>%LOCALAPPDATA%\OpenGirl\updates</code>, or <code>%LOCALAPPDATA%\Babygirl\updates</code> if you had a Babygirl alpha before; it can hold a downloaded installer). To keep your settings and chat
   history, tick <strong>Keep my settings and chat history</strong> when it asks; closing that question without clicking
   OK also keeps them. If you installed OpenGirl into a folder that holds other things too, it never empties that folder
   and says so.</p>
@@ -255,7 +255,7 @@
   <div class="wrap">
     <p>This software is not provided or supported by Linden Lab, the makers of Second Life.</p>
     <p class="small">Second Life and Linden Lab are trademarks or registered trademarks of Linden Research, Inc.</p>
-    <p><a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a> · <a href="credits.html">Credits</a> · <a href="https://discord.gg/xcbc9J3KJG">OpenGirl Official Discord server</a> · <a href="https://www.reddit.com/r/BabygirlViewer/">Reddit: r/OpenGirlViewer</a></p>
+    <p><a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a> · <a href="credits.html">Credits</a> · <a href="https://discord.gg/xcbc9J3KJG">OpenGirl Official Discord server</a></p>
   </div>
 </footer>
 </body>
