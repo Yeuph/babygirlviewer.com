@@ -31,10 +31,10 @@
   <p>OpenGirl talks to Second Life with the same protocol any Second Life viewer uses: the login call, the UDP message system and its public message template, the capabilities (HTTPS) system, and the event queue. It was written from the public protocol documentation.</p>
   <p>This page lists the places where OpenGirl does something different from what that documentation describes, or does less. It is updated with every release that changes any of them (see the changelog, <a href="changelog.html">opengirlviewer.com/changelog.html</a>).</p>
   <p>Nothing on this list hides who or what OpenGirl is, and nothing on it is meant to get around a limit that Second Life sets.</p>
-  <p>Every item says where it lives in OpenGirl's own source code, as <code>file:line</code> at commit <code>8a9354cc</code> (alpha 7, the current release).</p>
+  <p>Every item says where it lives in OpenGirl's own source code, as <code>file:line</code> in the v0.7.0-alpha source (<a href="https://github.com/opengirlviewer/opengirl">github.com/opengirlviewer/opengirl</a>).</p>
   <h2><span>1. How OpenGirl identifies itself</span></h2>
   <ul>
-    <li>OpenGirl logs in with the channel name <code>OpenGirl</code>, and its version field is that channel name followed by the release number (for example <code>OpenGirl 0.7.0.7822</code>). Each release has its own number. Where in our code: <code>app/OpenGirl.hs:4071-4073</code>, <code>src/Viewer/Login.hs:263-264</code>.</li>
+    <li>OpenGirl logs in with the channel name <code>OpenGirl</code>, and its version field is that channel name followed by the release number (<code>OpenGirl 0.7.0.N</code>, where N is the commit count of the build). Each release has its own number. Where in our code: <code>app/OpenGirl.hs:4071-4073</code>, <code>src/Viewer/Login.hs:263-264</code>.</li>
     <li>The network card address (<code>mac</code>) and the disk identifier (<code>id0</code>) are sent as the login call expects them: hashed, as 32 lowercase hex characters, never the raw value and never zeros. OpenGirl does not disguise or replace them. Where in our code: <code>src/Viewer/LoginMachine.hs:3-9</code>, <code>src/Viewer/Login.hs:269-270</code>.</li>
     <li>If one of them cannot be read on a computer, OpenGirl hashes the next most stable fact it can read about that computer instead (the system volume serial, then the network address, then the computer name). It never sends an empty or made-up value. Where in our code: <code>src/Viewer/LoginMachine.hs:183-212</code>, and <code>:142-159</code> if the whole check fails.</li>
     <li>When a script asks for the viewer's RLV version (see section 9), the answer names OpenGirl: <code>RestrainedLove viewer v3.4.1 (OpenGirl)</code>. Where in our code: <code>src/Viewer/RLVState.hs:196-197</code>.</li>
@@ -46,7 +46,7 @@
   <ul>
     <li>When it answers a region's handshake, OpenGirl sends the flags value <strong>6</strong>: "my object cache for this region is empty", plus "I support server-side appearance". It does <strong>not</strong> set the bit that offers cache-based updates, so the region sends full object data instead of cache notices. Where in our code: <code>src/Viewer/UdpCircuit.hs:1818-1824</code> (what the three bits mean: <code>:1761-1768</code>).</li>
     <li>If a region still sends "you may already have this object" (a cached-object notice), OpenGirl always answers that it does not, and asks for the full object, in batches of up to 255. A notice for an object whose checksum has changed is always asked for again. Where in our code: <code>src/Viewer/UdpCircuit.hs:3436-3492</code>; the "full object" request type: <code>:3489-3497</code>.</li>
-    <li>If a requested object has not arrived after 20 seconds, OpenGirl asks again, at most 4 times in total for that object and at most 510 objects in one pass, and never for an object the region removed in the last two minutes. Where in our code: <code>src/Viewer/UdpCircuit.hs:3524-3553</code>, the limit of 4 at <code>:1919-1920</code>, the two minutes at <code>:2052</code>.</li>
+    <li>If a requested object has not arrived after 20 seconds, OpenGirl asks again, at most 4 times in total for that object and at most 510 objects in one pass, and never for an object the region removed in the last two minutes. Where in our code: <code>src/Viewer/UdpCircuit.hs:3524-3553</code>, the limit of 4 at <code>:1951-1952</code>, the two minutes at <code>:2052</code>.</li>
   </ul>
   <p>The effect is that a region sends OpenGirl full object data on every visit.</p>
   <h2><span>4. Bandwidth settings</span></h2>
@@ -82,7 +82,7 @@
   </ul>
   <p>The event queue is polled with one request at a time. A quiet poll that ends normally is followed at once by the next one. After an error OpenGirl waits 3 seconds, then 6, then 9, and so on (never more than 30), and stops polling that queue after 10 errors in a row. A "not found" answer is tried once more after 3 seconds; a "gone" answer stops that queue at once. Where in our code: <code>src/Viewer/EventQueue.hs:187-266</code>.</p>
   <h2><span>7. Reliable messages</span></h2>
-  <p>OpenGirl acknowledges every reliable message it receives, as the protocol requires. Where in our code: <code>src/Viewer/UdpCircuit.hs:898-899</code> and <code>:7365-7377</code>.</p>
+  <p>OpenGirl acknowledges every reliable message it receives, as the protocol requires. Where in our code: <code>src/Viewer/UdpCircuit.hs:898-899</code> and <code>:7448-7460</code>.</p>
   <p>For its own reliable messages, OpenGirl does not keep a general resend queue: most are sent once, and it does not act on the acknowledgements it gets back. Where in our code: <code>src/Viewer/UdpCircuit.hs:7445-7446</code>.</p>
   <p>The message that opens a region connection is retried, at most 15 times, 3 seconds apart. Where in our code: <code>src/Viewer/Login.hs:615-630</code>. (For the other re-sent message, see section 11.)</p>
   <h2><span>8. Messages OpenGirl does not send</span></h2>
@@ -91,7 +91,7 @@
     <li>Field of view and window size reports.</li>
   </ul>
   <p>Where in our code: none of these messages has a sender anywhere in OpenGirl's source.</p>
-  <p>Messages OpenGirl does not understand are counted and ignored; it never answers them. Where in our code: <code>src/Viewer/UdpCircuit.hs:969</code>, <code>:1038</code>, <code>:1048</code>.</p>
+  <p>Messages OpenGirl does not understand are counted and ignored; it never answers them. Where in our code: <code>src/Viewer/UdpCircuit.hs:969</code>, <code>:1047</code>, <code>:1057</code>.</p>
   <h2><span>9. RLV</span></h2>
   <p>OpenGirl implements the RLV scripting interface, which lets objects the user wears or owns restrict or drive parts of the user's own viewer. Commands arrive as the interface describes, and OpenGirl answers version queries in that interface's own format, naming OpenGirl (see section 1). RLV only ever affects the viewer of the person using it. Where in our code: <code>src/Viewer/RLVState.hs:196-197</code>.</p>
   <h2><span>10. Things OpenGirl does not do yet</span></h2>
@@ -115,7 +115,7 @@
   <ul>
     <li>The draw distance OpenGirl reports now follows the user's setting (16 to 512 metres); it was fixed at 128.</li>
     <li>Accounts with multi-factor authentication can now log in. Where in our code: <code>src/Viewer/Login.hs:254-257</code>, <code>src/Viewer/LoginMfa.hs:73-74</code> and <code>:113-115</code>.</li>
-    <li>OpenGirl now sends typing notices in instant messages, so that line has left section 8. Where in our code: <code>src/Viewer/GUI/EventHandlers.hs:4702-4727</code>.</li>
+    <li>OpenGirl now sends typing notices in instant messages, so that line has left section 8. Where in our code: <code>src/Viewer/GUI/EventHandlers.hs:4713-4738</code>.</li>
     <li>Added: the handshake flags value (section 3), the exact texture retry times (section 6), the event queue stop rules (section 6), the login settle check, teleport retries and material capabilities (section 11).</li>
   </ul>
   <h2><span>Questions</span></h2>
