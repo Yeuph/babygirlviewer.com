@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenSuite: work on OpenGirl with Claude Code</title>
+<meta name="description" content="OpenSuite is a Windows kit for working on OpenGirl: run the development build, run the tests, work with recordings, and change the viewer with Claude Code.">
+<meta name="theme-color" content="#fff6ee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5fa8'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%232b1733'%3Eb%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=0.9.25">
+</head>
+<body class="p-cottage">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="mark" href="./">OpenGirl <span class="tag">alpha</span></a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="./">Home</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="support.html">Support</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="pagehead">
+    <figure><img src="img/trio-coaster.jpg" width="720" height="480" alt="OpenGirl, CottageGirl and GothGirl at the top of a roller coaster."></figure>
+    <div>
+    <h1>OpenSuite</h1>
+    </div>
+  </div>
+  <p class="lead">A Windows kit for working on OpenGirl, the Second Life viewer.</p>
+
+  <p>OpenSuite sits in the <code>suite\</code> folder of OpenGirl's source code. It runs the development build, runs the
+  project's tests, works with recordings of Second Life sessions, and opens Claude Code ready to help you change the
+  viewer.</p>
+  <p>The OpenGirl inside the Suite is a development build, for working on the viewer. To play, use the normal player
+  build from the <a href="download.html">download page</a>.</p>
+
+  <h2><span>What it's for</span></h2>
+  <ul>
+    <li><strong>Changing OpenGirl should not need a guide.</strong> Say what you'd like in plain words. Claude makes the
+      change with you, builds it and starts OpenGirl to show you.</li>
+    <li><strong>Changes are proven, not guessed.</strong> The tests say PASS or FAIL, and a replay plays a recording
+      back the same way every run, so the effect of a change is something you can measure.</li>
+    <li><strong>You stay in charge.</strong> You see every step Claude takes in the Suite's terminal and can stop it, a
+      safety check blocks risky actions, and nothing is pushed or paid for without your yes.</li>
+    <li><strong>We're building OpenGirl to be modular</strong>, so that changing one part (a panel, a theme, a tool)
+      does not mean learning all of it first. The Suite is how we work on it, and how you can too.</li>
+  </ul>
+
+  <h2><span>What's in it</span></h2>
+  <p>Four buttons run directly:</p>
+  <ul>
+    <li><strong>Run OpenGirl development build</strong>, and <strong>Run my build</strong> for the one you built
+      yourself.</li>
+    <li><strong>Replay a capture</strong>: plays a recording offline, with no login and no network.</li>
+    <li><strong>Run tests</strong>: the project's full check. One line says PASS or FAIL.</li>
+    <li><strong>Record a session</strong>: greyed for now. Recording arrives in a coming update.</li>
+  </ul>
+  <p>Every other button opens Claude Code in the terminal at the bottom of the Suite and runs a ready-made command, so
+  you see each step and can stop it:</p>
+  <ul>
+    <li><strong>New here? Ask Claude</strong>: a welcome. Claude asks what you'd like to change or learn, then does it
+      with you.</li>
+    <li><strong>Capture tools</strong>: look inside a recording, list the objects and lights it carries, check which
+      avatars arrived, or make a small test recording to try the tools on.</li>
+    <li><strong>Test and measure</strong>: the subsystem selftests, a breakdown of slow frames, frame captures
+      (RenderDoc), and the material and skeleton checkers.</li>
+    <li><strong>Your repo</strong>: connect your GitHub fork, pull the latest, start a branch, push and open a pull
+      request. These run only when you press them. <strong>Open problems and reports</strong> lists open issues and
+      fills in a bug report for you to check and send.</li>
+  </ul>
+  <p>You can give it one of three looks: CaliGirl, CottageGirl or GothGirl.</p>
+
+  <h2><span>Make OpenGirl yours</span></h2>
+  <ul>
+    <li><strong>The look and the panels.</strong> OpenGirl's interface is code: every panel is drawn from a plain list
+      each frame. A new button or a changed panel is a code change, and Claude can make it with you in the Suite and
+      show you the result.</li>
+    <li><strong>Your own tools.</strong> The Suite's commands are plain text files in <code>.claude\skills\</code>, one
+      folder each, and its menu is a data file (<code>suite_menu.json</code>), so you can read exactly what each one
+      does. We're building the Suite so that adding your own command takes one folder and one menu line.</li>
+    <li><strong>Share it back.</strong> Connect your fork, push, and open a pull request. The tests run before anything
+      is sent.</li>
+  </ul>
+
+  <h2><span>What we're building next</span></h2>
+  <ul>
+    <li><strong>Recording</strong>, on the Record button: recordings sealed to you (only your Windows user on your PC
+      can open them), with the privacy filter on for chat, IMs and names.</li>
+    <li><strong>A smoother first start</strong>, so Claude Code opens without extra questions.</li>
+    <li><strong>A budget mode</strong>, so the Suite keeps Claude's work small on its own when your plan is running
+      low.</li>
+    <li><strong>More of the project's checks in the Suite</strong>, one button each.</li>
+  </ul>
+
+  <h2><span>What you need</span></h2>
+  <ul>
+    <li>Windows 10 or 11, 64-bit.</li>
+    <li>Claude Code, for every button except the four direct ones. The Suite's <strong>Install Claude Code</strong>
+      button runs Anthropic's own installer in a window you can watch, after you say yes. Claude Code needs a paid
+      Claude plan or an Anthropic Console account, and its work counts against that plan.</li>
+    <li>To build OpenGirl and run the full tests: the tools listed in <code>AGENTS.md</code> in the source code.</li>
+  </ul>
+
+  <h2><span>Get it</span></h2>
+  <p>OpenSuite is in the <code>suite\</code> folder of OpenGirl's source code:
+  <a href="https://github.com/opengirlviewer/opengirl">github.com/opengirlviewer/opengirl</a>. Its one-click start comes
+  with its installer in the next update. Today you can build OpenGirl from that source (its README has the quick start)
+  and work on it with Claude Code started in the source folder, where <code>AGENTS.md</code> gives Claude the project's
+  working rules.</p>
+
+  <h2><span>Safety</span></h2>
+  <p>The Suite never logs in to Second Life for you, never reads, prints or stores a password, token or key, and never
+  commits, pushes or spends money without your yes in that session. It never starts Claude Code with its safety checks
+  switched off. Replays never reach the network.</p>
+
+  <div class="box">
+    <p class="small">OpenSuite is not affiliated with or endorsed by Anthropic. Claude and Claude Code are trademarks of
+    Anthropic, PBC.</p>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>This software is not provided or supported by Linden Lab, the makers of Second Life.</p>
+    <p class="small">Second Life and Linden Lab are trademarks or registered trademarks of Linden Research, Inc.</p>
+    <p><a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a> · <a href="credits.html">Credits</a> · <a href="https://discord.gg/xcbc9J3KJG">OpenGirl Official Discord server</a></p>
+  </div>
+</footer>
+</body>
+</html>
