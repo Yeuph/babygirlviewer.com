@@ -2,9 +2,9 @@
   "schema": 1,
   "newest": {
     "version": "2026.12.16.03.58",
-    "installer_url": "PENDING",
-    "sha256": "PENDING",
-    "size": "PENDING",
+    "installer_url": "https://github.com/opengirlviewer/releases/releases/download/v0.7.0-alpha/OpenGirl-Setup-v0.7.0-alpha.exe",
+    "sha256": "5a7e0e442eb1bd067bd438eb32de868b61410649db034bb93460ce3829ab64f7",
+    "size": 46597176,
     "notes": "v0.7.0-alpha",
     "notes_url": "https://opengirlviewer.com/changelog.html"
   },
