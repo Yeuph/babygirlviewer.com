@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "newest": {
+    "version": "PENDING",
+    "installer_url": "PENDING",
+    "sha256": "PENDING",
+    "size": "PENDING",
+    "notes": "v0.7.0-alpha",
+    "notes_url": "https://opengirlviewer.com/changelog.html"
+  },
+  "download_page": "https://opengirlviewer.com/download.html"
+}
