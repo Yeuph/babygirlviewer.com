@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OpenSuite: work on OpenGirl with Claude Code</title>
-<meta name="description" content="OpenSuite is a Windows kit for working on OpenGirl: run the development build, run the tests, work with recordings, and change the viewer with Claude Code.">
+<meta name="description" content="OpenSuite is a Windows kit for working on OpenGirl, with its own installer: run the development build, run the tests, work with recordings, and change the viewer with Claude Code.">
 <meta name="theme-color" content="#fff6ee">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5fa8'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%232b1733'%3Eb%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css?v=0.9.25">
@@ -18,6 +18,7 @@
       <ul>
         <li><a href="./">Home</a></li>
         <li><a href="download.html">Download</a></li>
+        <li><a href="suite.html" aria-current="page">OpenSuite</a></li>
         <li><a href="faq.html">FAQ</a></li>
         <li><a href="privacy.html">Privacy</a></li>
         <li><a href="support.html">Support</a></li>
@@ -33,18 +34,80 @@
     <h1>OpenSuite</h1>
     </div>
   </div>
-  <p class="lead">A Windows kit for working on OpenGirl, the Second Life viewer.</p>
+  <p class="lead">The tool kit we build OpenGirl with, now with its own installer for Windows.</p>
 
-  <p>OpenSuite sits in the <code>suite\</code> folder of OpenGirl's source code. It runs the development build, runs the
-  project's tests, works with recordings of Second Life sessions, and opens Claude Code ready to help you change the
-  viewer.</p>
+  <p>OpenSuite is for working on OpenGirl, the Second Life viewer: changing it, testing it and seeing how it works,
+  with Claude Code doing the work beside you. Its installer puts the Suite, OpenGirl's source code and a development
+  build of OpenGirl into one folder on your PC. You don't need Git.</p>
   <p>The OpenGirl inside the Suite is a development build, for working on the viewer. To play, use the normal player
   build from the <a href="download.html">download page</a>.</p>
+  <p><a href="#download">Jump to the download</a></p>
+
+  <h2><span>If you've never written code</span></h2>
+  <p>You don't have to read code to change OpenGirl. In the Suite you describe what you want in your own words, and
+  Claude does the looking and the typing. "Change the colour of the chat bar." "Show me where the avatar menu is
+  drawn." "This panel is too wide." Each request becomes a small change in the code that Claude makes in front of you,
+  one step at a time, and any step can be stopped.</p>
+  <p>Questions cost nothing. If you wonder what a file does, or why Claude chose one way over another, ask and it
+  tells you. Nobody starts out knowing where things are; the Suite is built so that you can find out as you go.</p>
+  <p>One limit to know before you begin: a changed OpenGirl has to be built again before you can watch your change
+  run, and building needs some tools on your PC. The README in the source lists them, and Claude can take you through
+  installing them.</p>
+
+  <h2><span>If you code</span></h2>
+  <p>The Suite is the same set of tools we use ourselves, laid out as a menu; the full list is under
+  <a href="#whats-in-it">What's in it</a>. In short:</p>
+  <ul>
+    <li>A <strong>development build</strong> of OpenGirl is in the folder and runs as it is. Once you have built your
+      own, the Suite runs that one too.</li>
+    <li><strong>Replays</strong> play a recorded session back offline: no login, no network, and identical on every
+      run, which is what makes a before-and-after comparison fair. You need a recording for it. Making your own from
+      the Suite is not ready yet; for now a command writes a small made-up one, so the tools have something to work
+      on.</li>
+    <li><strong>The tests</strong> are one command with one verdict. With no build tools it runs the tests that shipped
+      with the release; with them, it tests what you built.</li>
+    <li><strong>The measuring tools</strong> are there as well: subsystem selftests, a slow-frame breakdown, RenderDoc
+      frame captures, and checkers for materials and skeletons.</li>
+    <li><strong>Nothing is hidden.</strong> Each command is a readable text file under <code>.claude\skills\</code>,
+      the menu is a single data file (<code>suite_menu.json</code>), and <code>AGENTS.md</code> states the rules an AI
+      agent has to follow in this project: how to build, check and measure.</li>
+  </ul>
+  <p>OpenGirl's source sits in the <code>opengirl\</code> folder inside the Suite's folder: a Haskell viewer in
+  <code>src\</code> and <code>app\</code>, a C++ Vulkan engine in <code>engine\</code>, and the project's tools in
+  <code>tools\</code>. For a map of the modules, open <code>ARCHITECTURE.md</code>.</p>
+
+  <h2 id="download"><span>Download</span></h2>
+  <div class="box">
+  <p><a class="button" href="/get/suite.html">Download OpenSuite Setup</a></p>
+  <dl class="facts small">
+    <dt>Version</dt><dd>OpenSuite 0.7.0-alpha, December 2026</dd>
+    <dt>For</dt><dd>Windows 10 or 11, 64-bit</dd>
+    <dt>Size</dt><dd>156.9 MB (156,876,360 bytes)</dd>
+    <dt>SHA-256</dt><dd><code>9a06960c7aa6642f2eeb3e5632e6461c264b3075a5b865bf4f91dbe3c8cba92d</code></dd>
+  </dl>
+  <p class="small">If Setup won't run on your PC, email <a href="mailto:support@opengirlviewer.com">support@opengirlviewer.com</a> and we'll help.</p>
+  </div>
+
+  <h2><span>Start in four steps</span></h2>
+  <ol>
+    <li><strong>Download</strong> OpenSuite Setup with the button above.</li>
+    <li><strong>Run it.</strong> It installs for your Windows user only, into an <code>OpenSuite</code> folder in your
+      user folder, and never asks for an administrator password.</li>
+    <li><strong>Open OpenSuite</strong> from the Start menu or the Desktop shortcut.</li>
+    <li><strong>Press "New here? Ask Claude".</strong> Claude asks what you'd like to change or learn, then does it
+      with you.</li>
+  </ol>
+  <p>What still needs build tools: building OpenGirl yourself, and testing your own change. The tools are listed in
+  <code>AGENTS.md</code> in the source, and Claude can walk you through installing them. Running the development build
+  that comes with the Suite, and running the project's tests as they shipped, need none of them.</p>
+  <p>The installed folder has no Git history. The four buttons under <strong>Your repo</strong> need Git and your own
+  fork on GitHub.</p>
+  <p class="small">Removing OpenSuite (Windows Settings, Apps) keeps your OpenSuite folder and every change you made,
+  unless you answer Yes when it asks whether to delete the folder too. To install again, rename or delete the OpenSuite
+  folder first: your changes are in it.</p>
 
   <h2><span>What it's for</span></h2>
   <ul>
-    <li><strong>Changing OpenGirl should not need a guide.</strong> Say what you'd like in plain words. Claude makes the
-      change with you, builds it and starts OpenGirl to show you.</li>
     <li><strong>Changes are proven, not guessed.</strong> The tests say PASS or FAIL, and a replay plays the same
       recorded session every time, so you can compare before and after a change.</li>
     <li><strong>You stay in charge.</strong> You see every step Claude takes in the Suite's terminal and can stop it, a
@@ -53,12 +116,13 @@
       does not mean learning all of it first. The Suite is how we work on it, and how you can too.</li>
   </ul>
 
-  <h2><span>What's in it</span></h2>
+  <h2 id="whats-in-it"><span>What's in it</span></h2>
   <p>Four buttons run directly:</p>
   <ul>
     <li><strong>Run OpenGirl development build</strong>, and <strong>Run my build</strong> for the one you built
       yourself.</li>
-    <li><strong>Replay a capture</strong>: plays a recording offline, with no login and no network.</li>
+    <li><strong>Replay a capture</strong>: plays a recording offline, with no login and no network, when you have
+      one.</li>
     <li><strong>Run tests</strong>: the project's full check. One line says PASS or FAIL.</li>
     <li><strong>Record a session</strong>: greyed for now. Recording arrives in a coming update.</li>
   </ul>
@@ -102,18 +166,18 @@
   <h2><span>What you need</span></h2>
   <ul>
     <li>Windows 10 or 11, 64-bit.</li>
-    <li>Claude Code, for every button except the four direct ones. The Suite's <strong>Install Claude Code</strong>
-      button runs Anthropic's own installer in a window you can watch, after you say yes. Claude Code needs a paid
-      Claude plan or an Anthropic Console account, and its work counts against that plan.</li>
-    <li>To build OpenGirl and run the full tests: the tools listed in <code>AGENTS.md</code> in the source code.</li>
+    <li>Claude Code, for every button except the four direct ones. If Claude Code is not installed yet, the menu shows
+      an <strong>Install Claude Code</strong> button; it runs Anthropic's own installer in a window you can watch,
+      after you say yes. Claude Code needs a paid Claude plan or an Anthropic Console account, and its work counts
+      against that plan.</li>
+    <li>To build OpenGirl and test your own change: the tools listed in <code>AGENTS.md</code> in the source code.</li>
   </ul>
 
-  <h2><span>Get it</span></h2>
-  <p>OpenSuite is in the <code>suite\</code> folder of OpenGirl's source code:
-  <a href="https://github.com/opengirlviewer/opengirl">github.com/opengirlviewer/opengirl</a>. Its one-click start comes
-  with its installer in the next update. Today you can build OpenGirl from that source (its README has the quick start)
-  and work on it with Claude Code started in the source folder, where <code>AGENTS.md</code> gives Claude the project's
-  working rules.</p>
+  <h2><span>If you use Git</span></h2>
+  <p>OpenSuite is also in the <code>suite\</code> folder of OpenGirl's source code:
+  <a href="https://github.com/opengirlviewer/opengirl">github.com/opengirlviewer/opengirl</a>. Clone it, build OpenGirl
+  (its README has the quick start) and work on it with Claude Code started in the source folder, where
+  <code>AGENTS.md</code> gives Claude the project's working rules.</p>
 
   <h2><span>Safety</span></h2>
   <p>The Suite never logs in to Second Life for you, never reads, prints or stores a password, token or key, and never
