@@ -31,6 +31,21 @@
   <p class="muted small">OpenGirl was called Babygirl Viewer until December 2026.</p>
   <p>What changed in each public release of OpenGirl, newest first, in plain words. Changes to what OpenGirl sends to Second Life are marked <strong>(protocol)</strong>; changes to what it stores or sends anywhere else are marked <strong>(privacy)</strong>. The places where OpenGirl's use of the Second Life protocol differs from Linden Lab's published protocol are listed at <a href="protocol.html">opengirlviewer.com/protocol.html</a>.</p>
   <p>Alphas 1 to 4 had no version number of their own; they are named by their build id. From alpha 5 on, the version shown here is the one OpenGirl shows on its login screen and in About, and sends when it logs in.</p>
+  <h2><span>Alpha 7: 0.7.0.7822 (build 8a9354cc), 16 December 2026</span></h2>
+  <ul>
+    <li>Babygirl Viewer is now OpenGirl: new name, new logo, and a new app icon (her face). Installing over alpha 6 keeps your saved logins, settings and chat history.</li>
+    <li>OpenGirl is open source: the code is public under the LGPL-2.1 licence, together with OpenSuite, the tools we use to build it. A copy you build from the source never contacts our servers.</li>
+    <li>Fixed: on PCs whose processor has 4 threads or fewer, OpenGirl closed at the login screen. No workaround needed now.</li>
+    <li>Safer with broken or hostile content: oversized textures are refused before they are decoded, mesh data stops unpacking when it gets too big, and terrain data can't run past its end.</li>
+    <li>The pink theme is called CaliGirl.</li>
+    <li>A left click on an object does what its owner set it to do (sit, open, pay and so on), and invisible click and sit boxes can be clicked.</li>
+    <li>When a script points you to a place on the map, OpenGirl offers it as a teleport you can accept or decline.</li>
+    <li>Search and Landmarks: a click on a row selects it, and only the Teleport button teleports. Landmarks show one row each, with a button to add a landmark where you stand, and the World Map stays on a region you searched for.</li>
+    <li>Teleports: a region crossing that happens during another teleport's loading screen is no longer lost, and OpenGirl tells you when a teleport gets no answer.</li>
+    <li>Pressing Esc twice quickly now asks whether you want to log out, instead of quitting at once.</li>
+    <li>Windows and panels: Search and People have a drag bar between the list and the details, the view stays centred beside docked panels, a docked panel keeps its corner, and the window stays maximized after fullscreen.</li>
+    <li>Animated textures: surfaces that rotate or scale in steps now move in whole steps, and their bump and shine maps move with them.</li>
+  </ul>
   <h2><span>Alpha 6: 0.6.0.7555 (build 0d33907a), 10 December 2026</span></h2>
   <ul>
     <li>The first time you log in, OpenGirl asks two questions before anything is turned on: whether to check opengirlviewer.com for updates, and whether to turn on RLV. No answer is picked for you, and each stays off until you say yes. <strong>(privacy)</strong></li>
