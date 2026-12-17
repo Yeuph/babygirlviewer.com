@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenGirl on Linux</title>
+<meta name="theme-color" content="#fff6ee">
+<meta name="description" content="Install the OpenGirl alpha on Ubuntu or Linux Mint with one script. It runs the Windows build under Wine.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenGirl">
+<meta property="og:title" content="OpenGirl on Linux">
+<meta property="og:description" content="Install the OpenGirl alpha on Ubuntu or Linux Mint with one script. It runs the Windows build under Wine.">
+<meta property="og:url" content="https://opengirlviewer.com/linux.html">
+<meta property="og:image" content="https://opengirlviewer.com/img/hero-selfie.jpg">
+<meta property="og:image:width" content="860">
+<meta property="og:image:height" content="300">
+<meta property="og:image:alt" content="OpenGirl, CottageGirl and GothGirl squeeze together for a selfie under autumn trees.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ff5fa8'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%232b1733'%3Eb%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=0.9.25">
+<style>
+pre.cmd {
+  background: var(--ink);
+  color: #fff6ee;
+  border-radius: 0.6rem;
+  padding: 0.6rem 0.85rem;
+  margin: 0.4rem 0 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 0.9rem/1.5 ui-monospace, Consolas, "Cascadia Mono", monospace;
+}
+pre.cmd code { background: none; border: 0; padding: 0; color: inherit; font-size: inherit; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="mark" href="./">OpenGirl <span class="tag">alpha</span></a>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="./">Home</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="linux.html" aria-current="page">Linux</a></li>
+        <li><a href="suite.html">OpenSuite</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="support.html">Support</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <h1>OpenGirl on Linux</h1>
+
+  <p class="lead">OpenGirl is a Windows program. On Linux it runs under Wine, which runs Windows programs. One script
+  sets it all up: it installs the Wine version OpenGirl is tested on, downloads OpenGirl Setup, checks it, installs it
+  and adds OpenGirl to your menu.</p>
+
+  <div class="box notice">
+    <p><strong>OpenGirl</strong>, a viewer for Second Life.
+    <strong>This software is not provided or supported by Linden Lab, the makers of Second Life.</strong></p>
+    <p>Help with OpenGirl: <a href="mailto:support@opengirlviewer.com">support@opengirlviewer.com</a>
+    (more on the <a href="support.html">support page</a>).
+    How OpenGirl handles your data: the <a href="privacy.html">privacy page</a>. Please read it before you install.</p>
+  </div>
+
+  <h2><span>What we have tested</span></h2>
+  <p>Linux is newer than our Windows alpha, and we have tried it on fewer PCs.</p>
+  <ul>
+    <li><strong>Ubuntu 22.04 with an NVIDIA card: tested.</strong> In December 2026 we installed OpenGirl with this
+      script on a rented cloud PC (RTX 4060 Ti) that already had another Wine, logged in, teleported, updated from one alpha to the next, and
+      uninstalled.</li>
+    <li><strong>Ubuntu 24.04: not tested on a real PC yet.</strong> The script accepts it.</li>
+    <li><strong>Linux Mint 22: tried only in a test container</strong>, not on a real desktop.
+      <strong>Linux Mint 21: not tried yet.</strong> The script accepts both.</li>
+    <li><strong>AMD or Intel graphics: not tried.</strong> The script warns you and carries on, but OpenGirl may not
+      work.</li>
+  </ul>
+  <p>If you try it on one of the untested setups, please tell us how it went, good or bad.</p>
+
+  <h2><span>What you need</span></h2>
+  <ul>
+    <li>A 64-bit PC with <strong>Ubuntu 22.04 or 24.04</strong>, or <strong>Linux Mint 21 or 22</strong>. On any
+      other Linux the script stops and says so.</li>
+    <li>An <strong>NVIDIA graphics card on NVIDIA's own (proprietary) driver</strong>. The script checks that the
+      card works with Vulkan, and stops if it doesn't, with how to install the driver (Linux Mint: Driver Manager;
+      Ubuntu: Software &amp; Updates &gt; Additional Drivers). With less than 6 GB of video memory it warns you: busy
+      places may be slow or blurry.</li>
+    <li>16 GB of memory.</li>
+    <li>Disk: Wine and OpenGirl take about 2 GB, and OpenGirl's cache grows to a few GB. The script warns you if your
+      home folder has less than 5 GB free.</li>
+    <li>Admin rights (<code>sudo</code>) for the Wine install. You run the script as your normal user; it shows the
+      <code>sudo</code> commands it needs and asks once before it runs them.</li>
+    <li>A Second Life account.</li>
+  </ul>
+
+  <h2><span>Before you install: good to know</span></h2>
+  <ul>
+    <li><strong>It sets up Wine for you, and keeps it at one version.</strong> The script installs Wine Staging 10.19
+      from WineHQ's own repository (it checks WineHQ's signing key first). If another Wine is already installed, it
+      replaces it, and tells you before it does. Then it holds Wine at 10.19, so system updates don't move it to a
+      version OpenGirl isn't tested on. If you use Wine for other programs, they run on Wine 10.19 from now on.</li>
+    <li><strong>OpenGirl gets its own Wine folder</strong>, <code>~/.opengirl-wine</code>. OpenGirl, its settings,
+      saved logins, cache and logs all live in there. Your other Wine programs and their folders are not touched.</li>
+    <li><strong>Your saved password: the login screen's sentence is not right on Linux.</strong> The login screen
+      says OpenGirl saves your password "locked to your Windows account". On Linux there is no Windows account: Wine
+      does that locking, and we have not yet checked how strong Wine's lock is. Until we have, assume that anyone who
+      can read the files in your home folder could read your saved password, and don't share or upload the
+      <code>~/.opengirl-wine</code> folder.</li>
+    <li><strong>OpenGirl on Linux doesn't download its own updates.</strong> If you allow update checks, it can show
+      a line that a newer version is out, with a link. To update, run the script again (see
+      <a href="#updates">Updates</a>).</li>
+    <li><strong>Everything else is the same as on Windows.</strong> RLV is off until you say yes, chat and IM logs
+      are on, and each build stops working after a while. Read
+      <a href="download.html">"Before you install: good to know" on the download page</a>; its list of known problems
+      applies on Linux too.</li>
+  </ul>
+
+  <h2 id="install"><span>Install</span></h2>
+  <ol>
+    <li>Download the script:
+      <p><a class="button" href="linux/opengirl_linux_setup.sh" download>Download the Linux setup script</a></p>
+      <dl class="facts small">
+        <dt>File</dt><dd><code>opengirl_linux_setup.sh</code></dd>
+        <dt>Size</dt><dd>25.9 KB (25,882 bytes)</dd>
+        <dt>SHA-256</dt><dd><code>0a2f9d6ec833176649658b9fc30ac1f5aa8836167aca8708bf11cfaf2baf2b1d</code></dd>
+      </dl>
+      <p>Or download it in a terminal. The second line should print the SHA-256 above:</p>
+      <pre class="cmd"><code>curl -fLO https://opengirlviewer.com/linux/opengirl_linux_setup.sh
+sha256sum opengirl_linux_setup.sh</code></pre>
+    </li>
+    <li>Open a terminal on your desktop (not over SSH), in the folder you saved the script to. If you want to see
+      first what it would do, run it with <code>--check</code>. That installs nothing: it checks your PC and the
+      download and lists the steps.
+      <pre class="cmd"><code>bash opengirl_linux_setup.sh --check</code></pre>
+    </li>
+    <li>Run it as your normal user, without <code>sudo</code> (it asks for <code>sudo</code> itself):
+      <pre class="cmd"><code>bash opengirl_linux_setup.sh</code></pre>
+      It lists the commands that need admin rights and asks once. Then it sets up Wine, downloads OpenGirl Setup,
+      checks its SHA-256 against both opengirlviewer.com and GitHub, installs it, and adds OpenGirl to your menu. On
+      our test PC it took about 2 minutes. When it ends it prints <strong>DONE</strong>, how to start OpenGirl, and a
+      one-line uninstall: keep that line.</li>
+  </ol>
+  <p class="small">Other options: <code>--yes</code> runs the <code>sudo</code> commands without asking.
+  <code>--version TAG</code> installs the release you name instead of the current one, for example
+  <code>--version v0.7.0-alpha</code>. The script is safe to run again: every step checks first and skips what is
+  already done. It keeps its own logs in <code>~/.opengirl-wine/logs</code>.</p>
+
+  <h2><span>Start</span></h2>
+  <p>Open <strong>OpenGirl</strong> from your menu, or run <code>~/.opengirl-wine/opengirl.sh</code> in a terminal.
+  The first start can take a minute. Log in with your own Second Life name and password.</p>
+
+  <h2><span>Quit</span></h2>
+  <p>Press <kbd>Esc</kbd> three times.</p>
+
+  <h2 id="updates"><span>Updates</span></h2>
+  <p>Run the script again:</p>
+  <pre class="cmd"><code>bash opengirl_linux_setup.sh</code></pre>
+  <p>It installs the current OpenGirl over yours. Your settings and saved logins stay. If you already have the current
+  version, it says so and changes nothing. Quit OpenGirl first: the script won't update a running OpenGirl. Wine stays
+  at 10.19.</p>
+
+  <h2><span>Problems?</span></h2>
+  <p>When OpenGirl starts from a terminal, it prints where its log is. If it closes with an error, a desktop notice shows
+  the log's path too. The script's own logs are in <code>~/.opengirl-wine/logs</code>. Post them in the
+  <a href="https://discord.gg/xcbc9J3KJG">OpenGirl Official Discord server</a>, where everyone in the server can see
+  them, or email them to <a href="mailto:support@opengirlviewer.com">support@opengirlviewer.com</a>. Say which Linux,
+  which graphics card and driver, what you were doing, what happened, and what you expected.</p>
+  <p>These are OpenGirl's plain logs, not the cleaned-up zip that "Send OpenGirl logs" makes on Windows (that tool
+  isn't on Linux yet). They show your Second Life name, the places you visited and folder paths on your PC, so read
+  them before you post them somewhere public, or email them instead.</p>
+
+  <h2><span>Uninstall</span></h2>
+  <p>Run the one line the script printed when it finished. It usually looks like this:</p>
+  <pre class="cmd"><code>rm -rf ~/.opengirl-wine ~/.local/share/applications/opengirl-wine.desktop &amp;&amp; sudo apt-mark unhold winehq-staging wine-staging wine-staging-amd64 wine-staging-i386:i386</code></pre>
+  <p>That deletes OpenGirl, its Wine folder, its menu entry, and everything OpenGirl saved: settings, saved logins,
+  chat and IM history, cache and logs. It also lets system updates move Wine again. Wine itself stays installed; to
+  remove it too:</p>
+  <pre class="cmd"><code>sudo apt remove winehq-staging wine-staging wine-staging-amd64 wine-staging-i386:i386</code></pre>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>This software is not provided or supported by Linden Lab, the makers of Second Life.</p>
+    <p class="small">Second Life and Linden Lab are trademarks or registered trademarks of Linden Research, Inc.</p>
+    <p><a href="faq.html">FAQ</a> · <a href="privacy.html">Privacy</a> · <a href="support.html">Support</a> · <a href="credits.html">Credits</a> · <a href="https://discord.gg/xcbc9J3KJG">OpenGirl Official Discord server</a></p>
+  </div>
+</footer>
+</body>
+</html>
