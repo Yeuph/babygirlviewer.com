@@ -38,6 +38,7 @@
     <li>Landmarks: every landmark has a Teleport button and shows how many people are in its region right now. The count is green when someone is there and red when nobody is, on every theme.</li>
     <li><strong>(protocol)</strong> When a neighbouring region doesn't answer the first time, OpenGirl keeps asking at a slow pace, tells you it is doing so, and connects once the region answers.</li>
     <li><strong>(protocol)</strong> Teleporting into a neighbouring region you can already see no longer waits for OpenGirl's earlier connection to that region to close.</li>
+    <li><strong>(protocol)</strong> The event queue (the HTTPS channel a region uses to send OpenGirl messages) is stricter: OpenGirl acts on a reply, and confirms it, only when it is a success that carries a list of events and an id, and it confirms exactly that id. Before, some error replies could be acted on, and a reply without an id was confirmed with a number the region never sent. Thanks to Monty Linden for the public review of how viewers handle the event queue.</li>
     <li>Saved logins: a saved login that Windows marks as owned by Administrators shows on the login form again; the next save moves the old file aside.</li>
     <li>More private logs: the user name in a music stream's address is cut out more carefully.</li>
     <li><strong>(protocol)</strong> The version is now 0.7.2 everywhere it shows: the login screen, Help &gt; About, what OpenGirl sends when it logs in, and what it tells a music stream server. (v0.7.1-alpha still called itself 0.7.0.)</li>
