@@ -1,3 +1,3 @@
-version v0.7.1-alpha
-url https://github.com/opengirlviewer/releases/releases/download/v0.7.1-alpha/OpenGirl-Setup-v0.7.1-alpha.exe
-sha256 ae2db8c293de9a4a8505967db8041bd36e2f7d8beaecfa1566073984a26fe45b
+version v0.7.2-alpha
+url https://github.com/opengirlviewer/releases/releases/download/v0.7.2-alpha/OpenGirl-Setup-v0.7.2-alpha.exe
+sha256 efe734b7947c35fa425263c97ec2b3f091e033811b5a0e6f0a23820942d6b7d6

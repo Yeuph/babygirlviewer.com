@@ -33,6 +33,17 @@
   <p class="muted small">OpenGirl was called Babygirl Viewer until December 2026.</p>
   <p>What changed in each public release of OpenGirl, newest first, in plain words. Changes to what OpenGirl sends to Second Life are marked <strong>(protocol)</strong>; changes to what it stores or sends anywhere else are marked <strong>(privacy)</strong>. The places where OpenGirl's use of the Second Life protocol differs from Linden Lab's published protocol are listed at <a href="protocol.html">opengirlviewer.com/protocol.html</a>.</p>
   <p>Alphas 1 to 4 had no version number of their own; they are named by their build id. From alpha 5 on, the version shown here is the one OpenGirl shows on its login screen and in About, and sends when it logs in.</p>
+  <h2><span>Alpha 7, update 2: v0.7.2-alpha (build df7bf737), 18 December 2026</span></h2>
+  <ul>
+    <li>Landmarks: every landmark has a Teleport button and shows how many people are in its region right now. The count is green when someone is there and red when nobody is, on every theme.</li>
+    <li><strong>(protocol)</strong> When a neighbouring region doesn't answer the first time, OpenGirl keeps asking at a slow pace, tells you it is doing so, and connects once the region answers.</li>
+    <li><strong>(protocol)</strong> Teleporting into a neighbouring region you can already see no longer waits for OpenGirl's earlier connection to that region to close.</li>
+    <li>Saved logins: a saved login that Windows marks as owned by Administrators shows on the login form again; the next save moves the old file aside.</li>
+    <li>More private logs: the user name in a music stream's address is cut out more carefully.</li>
+    <li><strong>(protocol)</strong> The version is now 0.7.2 everywhere it shows: the login screen, Help &gt; About, what OpenGirl sends when it logs in, and what it tells a music stream server. (v0.7.1-alpha still called itself 0.7.0.)</li>
+    <li>Windows' list of installed apps shows this version as "2026-12-18 df7bf737": the build date and the code version it was built from.</li>
+    <li><a href="suite.html">OpenSuite</a>: it installs and starts this release of the viewer; "Run tests" no longer prints your computer's name in its summary line.</li>
+  </ul>
   <h2><span>Alpha 7, update 1: v0.7.1-alpha (build 7002c43c), 17 December 2026</span></h2>
   <ul>
     <li>Sun and moon: the sun, the moon and their light now sit where the region's sky settings put them, in regions with their own sky and in regions without one. Sky presets were moved over to match.</li>
